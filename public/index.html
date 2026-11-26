@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#092b35">
-  <meta name="description" content="Umer Science Academy, Mari Khurd — empowering minds through science. View class timings, academy notices, and download the US Academy app.">
-  <title>Umer Science Academy | Mari Khurd</title>
+  <meta name="description" content="Umar Science Academy, Mari Khurd — empowering minds through science. View class timings, academy notices, and download the US Academy app.">
+  <title>Umar Science Academy | Mari Khurd</title>
   <link id="academyFavicon" rel="icon" type="image/png" href="./logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -254,12 +254,12 @@
 <body>
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#home" aria-label="Umer Science Academy home">
+      <a class="brand" href="#home" aria-label="Umar Science Academy home">
         <span class="brand-logo-wrap">
-          <img class="brand-logo academy-logo" src="./logo.png" alt="Umer Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <img class="brand-logo academy-logo" src="./logo.png" alt="Umar Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
           <span class="brand-logo-fallback" hidden aria-hidden="true">US</span>
         </span>
-        <span class="brand-name">UMER SCIENCE ACADEMY<span>Mari Khurd</span></span>
+        <span class="brand-name">UMAR SCIENCE ACADEMY<span>Mari Khurd</span></span>
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
@@ -279,7 +279,7 @@
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <div class="eyebrow">Learning today. Leading tomorrow.</div>
-          <h1>Umer Science<br><em>Academy</em></h1>
+          <h1>Umar Science<br><em>Academy</em></h1>
           <p>Building confident learners with a strong foundation in science, thoughtful teaching, and a community that cares.</p>
           <div class="hero-actions">
             <a class="btn" href="#classes">Explore classes <span aria-hidden="true">↗</span></a>
@@ -290,7 +290,7 @@
         <div class="hero-visual" aria-hidden="true">
           <div class="science-card">
             <div class="science-card-top"><div class="science-emblem">
-              <img class="academy-logo" src="./logo.png" alt="Umer Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+              <img class="academy-logo" src="./logo.png" alt="Umar Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
               <span class="brand-logo-fallback" hidden aria-hidden="true">US</span>
             </div><span class="science-pill">MARI KHURD · EST. WITH PURPOSE</span></div>
             <h3>Curiosity meets<br>possibility.</h3>
@@ -301,7 +301,7 @@
               <div class="card-line"><span class="line-dot"></span>Learning with purpose and confidence</div>
             </div>
           </div>
-          <div class="hero-stamp">Umer Science Academy<span>Empowering Minds Through Science</span></div>
+          <div class="hero-stamp">Umar Science Academy<span>Empowering Minds Through Science</span></div>
         </div>
       </div>
     </section>
@@ -343,9 +343,9 @@
         <div class="about-copy">
           <div class="eyebrow">A message from our leadership</div>
           <h2>Learning with purpose. Growing together.</h2>
-          <p id="ceoMessage">At Umer Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.</p>
+          <p id="ceoMessage">At Umar Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.</p>
           <div class="quote-mark">“</div>
-          <div class="ceo-sign">Muhammad Umar<span>CEO, Umer Science Academy</span></div>
+          <div class="ceo-sign">Muhammad Umar<span>CEO, Umar Science Academy</span></div>
         </div>
       </div>
     </section>
@@ -487,12 +487,12 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <span class="brand-logo-wrap">
-          <img class="brand-logo academy-logo" src="./logo.png" alt="Umer Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <img class="brand-logo academy-logo" src="./logo.png" alt="Umar Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
           <span class="brand-logo-fallback" hidden aria-hidden="true">US</span>
         </span>
-        <div><strong>UMER SCIENCE ACADEMY</strong><br>Mari Khurd · Empowering Minds Through Science</div>
+        <div><strong>UMAR SCIENCE ACADEMY</strong><br>Mari Khurd · Empowering Minds Through Science</div>
       </div>
-      <div>© <span id="year"></span> Umer Science Academy. All rights reserved.</div>
+      <div>© <span id="year"></span> Umar Science Academy. All rights reserved.</div>
       <a href="#home">Back to top ↑</a>
     </div>
   </footer>
@@ -504,15 +504,14 @@
     import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
-    // Replace every value with the Firebase web app configuration from Project settings.
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyChXF_-h_6BmuGz_4cLtkY44Qw_n0RRJzw",
+      authDomain: "us-academy-1.firebaseapp.com",
+      projectId: "us-academy-1",
+      storageBucket: "us-academy-1.firebasestorage.app",
+      messagingSenderId: "926113448964",
+      appId: "1:926113448964:web:91877474cd2cf9fa59a151",
+      measurementId: "G-223QC79HMY"
     };
     // The username is only a sign-in alias; Firebase Auth and security rules use this verified email.
     const ADMIN_USERNAME = "admin";
@@ -527,13 +526,13 @@
       { id: "inter-2", name: "Intermediate 2nd Year", level: "Intermediate", timing: "Contact academy for timings", subjects: ["Physics", "Chemistry", "Mathematics"], schedule: [] }
     ];
     const fallbackNotices = [
-      { id: "welcome", title: "Welcome to Umer Science Academy", category: "General", message: "Check this board regularly for class schedules, test updates, fee reminders, and academy holidays.", date: "", pinned: true }
+      { id: "welcome", title: "Welcome to Umar Science Academy", category: "General", message: "Check this board regularly for class schedules, test updates, fee reminders, and academy holidays.", date: "", pinned: true }
     ];
     const defaultContent = {
       logoUrl: "./logo.png",
       logoContentType: "image/png",
       ceoPhotoUrl: "",
-      ceoBio: "At Umer Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.",
+      ceoBio: "At Umar Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.",
       apkUrl: "",
       appVersion: "",
       releaseNotes: ""
@@ -541,10 +540,11 @@
 
     const state = { classes: fallbackClasses, notices: fallbackNotices, adminClasses: [], adminNotices: [], content: { ...defaultContent }, db: null, storage: null, auth: null, user: null };
     const $ = selector => document.querySelector(selector);
-    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const normalizeAcademySpelling = value => String(value ?? "").replace(/\b\u0055mer\b/gi, "Umar");
+    const escapeHTML = value => normalizeAcademySpelling(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
     const setStatus = (message, kind = "") => {
       const el = $("#adminStatus");
-      el.textContent = message;
+      el.textContent = normalizeAcademySpelling(message);
       el.className = `status ${kind}`.trim();
     };
     const setConnection = (message, live = false) => {
@@ -608,7 +608,7 @@
 
     function renderContent() {
       renderAcademyLogo();
-      $("#ceoMessage").textContent = state.content.ceoBio || defaultContent.ceoBio;
+      $("#ceoMessage").textContent = normalizeAcademySpelling(state.content.ceoBio || defaultContent.ceoBio);
       const photoUrl = state.content.ceoPhotoUrl;
       const oldPhoto = $("#ceoPhotoWrap .ceo-photo");
       if (oldPhoto) oldPhoto.remove();
@@ -616,7 +616,7 @@
       if (photoUrl) {
         const image = document.createElement("img");
         image.className = "ceo-photo";
-        image.alt = "Muhammad Umar, CEO of Umer Science Academy";
+        image.alt = "Muhammad Umar, CEO of Umar Science Academy";
         image.src = photoUrl;
         image.addEventListener("error", () => { image.remove(); $("#ceoPlaceholder").hidden = false; });
         image.addEventListener("load", () => { $("#ceoPlaceholder").hidden = true; });
@@ -671,7 +671,7 @@
     function setupFirebase() {
       if (!firebaseConfigured) {
         setConnection("Add Firebase config to enable live sync");
-        setStatus("Firebase is not configured. Replace the firebaseConfig placeholders and set up Authentication, Firestore, and Storage.");
+        setStatus("Firebase is not configured. Set up Authentication, Firestore, and Storage for this project.");
         renderAll();
         return;
       }
@@ -698,7 +698,7 @@
           if (snapshot.exists()) {
             $("#academyLogoFile").value = "";
             $("#ceoPhotoUrl").value = state.content.ceoPhotoUrl || "";
-            $("#ceoBio").value = state.content.ceoBio || "";
+            $("#ceoBio").value = normalizeAcademySpelling(state.content.ceoBio || "");
             $("#apkUrl").value = state.content.apkUrl || "";
             $("#appVersion").value = state.content.appVersion || "";
             $("#releaseNotes").value = state.content.releaseNotes || "";
@@ -765,11 +765,11 @@
         requireReady();
         const id = $("#classId").value;
         const data = {
-          name: $("#className").value.trim(),
-          level: $("#classLevel").value.trim(),
-          timing: $("#classTiming").value.trim(),
-          subjects: $("#classSubjects").value.split(",").map(item => item.trim()).filter(Boolean),
-          schedule: parseSchedule($("#classSchedule").value),
+          name: normalizeAcademySpelling($("#className").value.trim()),
+          level: normalizeAcademySpelling($("#classLevel").value.trim()),
+          timing: normalizeAcademySpelling($("#classTiming").value.trim()),
+          subjects: $("#classSubjects").value.split(",").map(item => normalizeAcademySpelling(item.trim())).filter(Boolean),
+          schedule: parseSchedule(normalizeAcademySpelling($("#classSchedule").value)),
           updatedAt: serverTimestamp()
         };
         if (id) await updateDoc(doc(state.db, "classes", id), data);
@@ -786,9 +786,9 @@
         requireReady();
         const id = $("#noticeId").value;
         const data = {
-          title: $("#noticeTitle").value.trim(),
+          title: normalizeAcademySpelling($("#noticeTitle").value.trim()),
           category: $("#noticeCategory").value,
-          message: $("#noticeMessage").value.trim(),
+          message: normalizeAcademySpelling($("#noticeMessage").value.trim()),
           date: $("#noticeDate").value || new Date().toISOString().slice(0, 10),
           pinned: $("#noticePinned").value === "true",
           updatedAt: serverTimestamp()
@@ -807,9 +807,9 @@
       if (editId) {
         const item = state.classes.find(entry => entry.id === editId);
         if (!item) return;
-        $("#classId").value = item.id; $("#className").value = item.name || ""; $("#classLevel").value = item.level || "";
-        $("#classTiming").value = item.timing || ""; $("#classSubjects").value = normalizeList(item.subjects).join(", ");
-        $("#classSchedule").value = (item.schedule || []).map(slot => `${slot.day} | ${slot.subject || ""} | ${slot.time || ""}`).join("\n");
+        $("#classId").value = item.id; $("#className").value = normalizeAcademySpelling(item.name || ""); $("#classLevel").value = normalizeAcademySpelling(item.level || "");
+        $("#classTiming").value = normalizeAcademySpelling(item.timing || ""); $("#classSubjects").value = normalizeAcademySpelling(normalizeList(item.subjects).join(", "));
+        $("#classSchedule").value = normalizeAcademySpelling((item.schedule || []).map(slot => `${slot.day} | ${slot.subject || ""} | ${slot.time || ""}`).join("\n"));
         $("#classFormHeading").textContent = "Edit class"; $("#cancelClassEdit").hidden = false;
         $("#classForm").scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (deleteId && confirm("Delete this class and its timetable?")) {
@@ -823,8 +823,8 @@
       if (editId) {
         const item = state.notices.find(entry => entry.id === editId);
         if (!item) return;
-        $("#noticeId").value = item.id; $("#noticeTitle").value = item.title || ""; $("#noticeCategory").value = item.category || "General";
-        $("#noticeDate").value = item.date || ""; $("#noticePinned").value = String(Boolean(item.pinned)); $("#noticeMessage").value = item.message || "";
+        $("#noticeId").value = item.id; $("#noticeTitle").value = normalizeAcademySpelling(item.title || ""); $("#noticeCategory").value = normalizeAcademySpelling(item.category || "General");
+        $("#noticeDate").value = item.date || ""; $("#noticePinned").value = String(Boolean(item.pinned)); $("#noticeMessage").value = normalizeAcademySpelling(item.message || "");
         $("#noticeFormHeading").textContent = "Edit notification"; $("#cancelNoticeEdit").hidden = false;
         $("#noticeForm").scrollIntoView({ behavior: "smooth", block: "center" });
       } else if (deleteId && confirm("Delete this notification?")) {
@@ -870,7 +870,7 @@
         let photoUrl = $("#ceoPhotoUrl").value.trim();
         const file = $("#ceoPhotoFile").files[0];
         if (file) photoUrl = await uploadFile(file, `academy/ceo/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
-        await saveContent({ ceoPhotoUrl: photoUrl, ceoBio: $("#ceoBio").value.trim() || defaultContent.ceoBio });
+        await saveContent({ ceoPhotoUrl: photoUrl, ceoBio: normalizeAcademySpelling($("#ceoBio").value.trim()) || defaultContent.ceoBio });
         $("#ceoPhotoUrl").value = photoUrl; $("#ceoPhotoFile").value = "";
         setStatus("CEO profile updated and published live.", "success");
       } catch (error) { setStatus(`Could not update CEO profile: ${error.message}`, "error"); }
@@ -887,7 +887,7 @@
           if (!file.name.toLowerCase().endsWith(".apk")) throw new Error("Choose a file with the .apk extension.");
           apkUrl = await uploadFile(file, `academy/app/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
         }
-        await saveContent({ apkUrl, appVersion: $("#appVersion").value.trim(), releaseNotes: $("#releaseNotes").value.trim() });
+        await saveContent({ apkUrl, appVersion: $("#appVersion").value.trim(), releaseNotes: normalizeAcademySpelling($("#releaseNotes").value.trim()) });
         $("#apkUrl").value = apkUrl; $("#apkFile").value = "";
         setStatus("App download details updated and published live.", "success");
       } catch (error) { setStatus(`Could not update app details: ${error.message}`, "error"); }

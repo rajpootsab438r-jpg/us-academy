@@ -4,10 +4,8 @@ This is a static Firebase Hosting site. The visitor website uses Firebase Web SD
 
 ## Firebase setup
 
-1. Create a Firebase project and register a Web app. Enable **Cloud Firestore**, **Firebase Storage**, and **Email/Password** under Authentication → Sign-in method.
-2. In `public/index.html`, replace every `YOUR_...` value in `firebaseConfig` with the Web app configuration from Firebase Project settings. The `databaseURL` is included as a configuration placeholder but this site uses Firestore.
-3. Replace `your-firebase-project-id` in `.firebaserc` with the Firebase project ID.
-4. Create the administrator account in Firebase Authentication. Verify its email address, then set the same email in:
+1. The website is configured for the Firebase project `us-academy-1`. Enable **Cloud Firestore**, **Firebase Storage**, and **Email/Password** under Authentication → Sign-in method.
+2. Create the administrator account in Firebase Authentication. Verify its email address, then set the same email in:
    - `ADMIN_EMAIL` in `public/index.html`
    - The email check in `firestore.rules`
    - The email check in `storage.rules`
@@ -15,7 +13,7 @@ This is a static Firebase Hosting site. The visitor website uses Firebase Web SD
    Set `ADMIN_USERNAME` in `public/index.html` to the username administrators will enter at sign-in (defaults to `admin`). That username maps to `ADMIN_EMAIL`; Firebase still verifies the actual account password, and Firestore/Storage rules continue to authorize only the matching verified email. Do not put an admin password or other credential in the website.
 
    The rules intentionally require this exact, verified account rather than granting write access to every signed-in user. Do not remove that restriction or publish a service-account credential in this website.
-5. Deploy the site and rules from this folder:
+3. Deploy the site and rules from this folder:
 
    ```sh
    firebase login
