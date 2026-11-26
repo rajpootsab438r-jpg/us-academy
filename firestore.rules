@@ -2,16 +2,14 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAcademyAdmin() {
-      return request.auth != null
-        && request.auth.token.email == "admin@example.com"
-        && request.auth.token.email_verified == true;
+    function isAuthenticated() {
+      return request.auth != null;
     }
 
     match /{document=**} {
-      // Public content is readable; only the verified academy admin can write.
+      // Public content is readable; Firebase-authenticated users can write.
       allow read: if true;
-      allow write: if isAcademyAdmin();
+      allow write: if isAuthenticated();
     }
   }
 }

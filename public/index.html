@@ -394,12 +394,12 @@
     <section class="admin-section" id="admin">
       <div class="wrap admin-shell">
         <div class="admin-heading">
-          <div><div class="eyebrow">Academy management</div><h2>Admin panel</h2><p>Sign in with the configured academy admin username and password.</p></div>
+          <div><div class="eyebrow">Academy management</div><h2>Admin panel</h2><p>Sign in with an email and password created in Firebase Authentication.</p></div>
           <div class="status" id="adminStatus" role="status"></div>
         </div>
         <form class="login-card" id="loginForm">
           <h3>Admin sign in</h3>
-          <div class="field"><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required></div>
+          <div class="field"><label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="email" required></div>
           <div class="field" style="margin-top:12px"><label for="loginPassword">Password</label><div class="password-control"><input id="loginPassword" type="password" autocomplete="current-password" required><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button></div></div>
           <div class="form-actions"><button class="btn btn-dark" type="submit">Sign in</button></div>
         </form>
@@ -515,9 +515,6 @@
       appId: "1:926113448964:web:91877474cd2cf9fa59a151",
       measurementId: "G-223QC79HMY"
     };
-    // The username is only a sign-in alias; Firebase Auth and security rules use this verified email.
-    const ADMIN_USERNAME = "Admin";
-    const ADMIN_EMAIL = "admin@example.com";
     const firebaseConfigured = Object.values(firebaseConfig).every(value => value && !value.includes("YOUR_"));
     const fallbackClasses = [
       { id: "junior", name: "Junior / Primary", level: "Foundation", timing: "Contact academy for timings", subjects: ["English", "Mathematics", "Science"], schedule: [] },
@@ -657,7 +654,9 @@
 
     function renderAll() { renderClasses(); renderNotices(); renderContent(); renderAdminLists(); }
     function requireReady() {
-      if (!state.db || !state.user) throw new Error("Connect Firebase and sign in with the configured admin account before saving.");
+      if (!state.db || !state.auth || !state.auth.currentUser || !state.user || state.user.uid !== state.auth.currentUser.uid) {
+        throw new Error("Connect Firebase and sign in with Firebase Authentication before saving.");
+      }
     }
     async function saveContent(patch) {
       requireReady();
@@ -676,12 +675,11 @@
 
     function showAuth(user) {
       state.user = user;
-      const isAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
-      $("#loginForm").style.display = isAdmin ? "none" : "block";
-      $("#adminDashboard").classList.toggle("open", isAdmin);
-      $("#signedInEmail").textContent = isAdmin ? user.email : "";
-      if (user && !isAdmin) setStatus(`Signed in as ${user.email}, but this account is not the configured admin.`, "error");
-      else if (isAdmin) setStatus("Signed in. Changes sync live to visitors.", "success");
+      const isSignedIn = Boolean(user);
+      $("#loginForm").style.display = isSignedIn ? "none" : "block";
+      $("#adminDashboard").classList.toggle("open", isSignedIn);
+      $("#signedInEmail").textContent = isSignedIn ? user.email : "";
+      if (isSignedIn) setStatus("Signed in. Changes sync live to visitors.", "success");
       renderAdminLists();
     }
 
@@ -760,17 +758,11 @@
       const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true; setStatus("Signing in…");
       try {
-        const username = $("#loginUsername").value.trim();
-        if (username.toLowerCase() !== ADMIN_USERNAME.toLowerCase()) {
-          setStatus("Incorrect username or password.", "error");
-          return;
-        }
         await setPersistence(state.auth, browserLocalPersistence);
-        await signInWithEmailAndPassword(state.auth, ADMIN_EMAIL, $("#loginPassword").value);
+        await signInWithEmailAndPassword(state.auth, $("#loginEmail").value.trim(), $("#loginPassword").value);
         setStatus("Signed in.", "success");
       } catch (error) {
-        const invalidCredentials = ["auth/invalid-credential", "auth/invalid-login-credentials", "auth/user-not-found", "auth/wrong-password"].includes(error.code);
-        setStatus(invalidCredentials ? "Incorrect username or password." : `Sign-in failed: ${error.message}`, "error");
+        setStatus(`Sign-in failed: ${error.message}`, "error");
       }
       finally { button.disabled = false; }
     });

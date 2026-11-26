@@ -1,18 +1,13 @@
-# Umer Science Academy website
+# Umar Science Academy website
 
 This is a static Firebase Hosting site. The visitor website uses Firebase Web SDK 10.12.2, Cloud Firestore realtime listeners, Firebase Authentication (email/password), and Firebase Storage uploads. It has no build step or npm dependencies.
 
 ## Firebase setup
 
 1. The website is configured for the Firebase project `us-academy-1`. Enable **Cloud Firestore**, **Firebase Storage**, and **Email/Password** under Authentication → Sign-in method.
-2. Create the administrator account in Firebase Authentication. Verify its email address, then set the same email in:
-   - `ADMIN_EMAIL` in `public/index.html` and `public/admin.html`
-   - The email check in `firestore.rules`
-   - The email check in `storage.rules`
+2. Add the trusted administrator account under Firebase Authentication → Users → Add user. Both admin forms sign in directly with that account's email and password; no email or username alias is configured in the website.
 
-   The sign-in username is `Admin` (case-insensitive; surrounding spaces are trimmed) in both admin forms. It maps to `ADMIN_EMAIL`; Firebase verifies the password configured on that Firebase Authentication account, and Firestore/Storage rules authorize only the matching verified email. Set or change the account password in Firebase Authentication, not in website source code.
-
-   The rules intentionally require this exact, verified account rather than granting write access to every signed-in user. Do not remove that restriction or publish a service-account credential in this website.
+   Firestore and Storage rules allow writes from any signed-in Firebase Authentication account, and reject signed-out visitors. Only create trusted accounts in Firebase Authentication; if public account creation is enabled for this project, disable it or use stricter rules before deployment. Do not publish a service-account credential in this website.
 3. Deploy the site and rules from this folder:
 
    ```sh

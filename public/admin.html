@@ -169,11 +169,11 @@
     <div class="status" id="status" role="status" aria-live="polite"></div>
     <section class="login-card" id="loginView" aria-labelledby="loginHeading">
       <h2 id="loginHeading">Administrator sign in</h2>
-      <p>Sign in with the configured academy admin username and password.</p>
+      <p>Sign in with an email and password created in Firebase Authentication.</p>
       <form id="loginForm">
         <div class="field">
-          <label for="loginUsername">Username</label>
-          <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" required>
         </div>
         <div class="field">
           <label for="loginPassword">Password</label>
@@ -184,7 +184,7 @@
         </div>
         <button class="button button-dark" type="submit">Sign in</button>
       </form>
-      <p class="hint" style="margin:16px 0 0">The username is an alias for the verified Firebase admin email; no password is stored in this page.</p>
+      <p class="hint" style="margin:16px 0 0">Use the exact email and password for a Firebase Authentication account.</p>
     </section>
 
     <section id="dashboard" hidden aria-label="Academy admin dashboard">
@@ -300,8 +300,6 @@
       appId: "1:926113448964:web:91877474cd2cf9fa59a151",
       measurementId: "G-223QC79HMY"
     };
-    const ADMIN_USERNAME = "Admin";
-    const ADMIN_EMAIL = "admin@example.com";
     const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
     const defaultContent = {
       logoUrl: "./logo.png",
@@ -323,7 +321,6 @@
       notices: [],
       content: { ...defaultContent },
       stopListeners: [],
-      authIssue: "",
       pendingCeoPhotoDataUrl: "",
       removeCeoPhotoRequested: false
     };
@@ -347,8 +344,8 @@
     };
 
     function requireAdmin() {
-      if (!state.db || !state.user || !state.user.emailVerified || state.user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        throw new Error("Sign in with the verified academy admin account before saving.");
+      if (!state.db || !state.auth || !state.auth.currentUser || !state.user || state.user.uid !== state.auth.currentUser.uid) {
+        throw new Error("Sign in with Firebase Authentication before saving.");
       }
     }
 
@@ -538,29 +535,9 @@
         stopDataListeners();
         setLoggedIn(null);
         setConnection("Firebase ready · sign in", true);
-        if (state.authIssue) {
-          setStatus(state.authIssue, "error");
-          state.authIssue = "";
-        } else {
-          setStatus("Sign in to manage live website content.");
-        }
+        setStatus("Sign in to manage live website content.");
         return;
       }
-      const matchesAdmin = user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-      if (!matchesAdmin || !user.emailVerified) {
-        stopDataListeners();
-        setLoggedIn(null);
-        state.authIssue = !matchesAdmin
-          ? "This account is not the configured academy administrator."
-          : "Verify the academy admin email before using the dashboard.";
-        try {
-          await signOut(state.auth);
-        } catch (error) {
-          setStatus(`${state.authIssue} Could not sign out: ${error.message}`, "error");
-        }
-        return;
-      }
-      state.authIssue = "";
       setLoggedIn(user);
       setStatus("Signed in. Changes sync live to the main website.", "success");
       startDataListeners();
@@ -635,20 +612,13 @@
       event.preventDefault();
       const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true;
-      state.authIssue = "";
       setStatus("Signing in…");
       try {
         if (!state.auth) throw new Error("Firebase Authentication is unavailable.");
-        const username = $("#loginUsername").value.trim();
-        if (username.toLowerCase() !== ADMIN_USERNAME.toLowerCase()) {
-          setStatus("Incorrect username or password.", "error");
-          return;
-        }
         await setPersistence(state.auth, browserLocalPersistence);
-        await signInWithEmailAndPassword(state.auth, ADMIN_EMAIL, $("#loginPassword").value);
+        await signInWithEmailAndPassword(state.auth, $("#loginEmail").value.trim(), $("#loginPassword").value);
       } catch (error) {
-        const invalidCredentials = ["auth/invalid-credential", "auth/invalid-login-credentials", "auth/user-not-found", "auth/wrong-password"].includes(error.code);
-        setStatus(invalidCredentials ? "Incorrect username or password." : `Sign-in failed: ${error.message}`, "error");
+        setStatus(`Sign-in failed: ${error.message}`, "error");
       } finally {
         button.disabled = false;
       }
