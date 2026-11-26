@@ -124,7 +124,7 @@
     .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 64px; align-items: center; }
     .ceo-photo-wrap { position: relative; min-height: 390px; border-radius: 28px; background: linear-gradient(140deg, #dff6ee, #a4ded1); overflow: hidden; display: grid; place-items: center; }
     .ceo-photo-wrap::before { content: ""; position: absolute; width: 290px; height: 290px; border: 1px solid rgba(8,93,81,.16); border-radius: 50%; box-shadow: 0 0 0 34px rgba(8,93,81,.04), 0 0 0 68px rgba(8,93,81,.035); }
-    .ceo-photo { position: relative; z-index: 1; width: 68%; height: 76%; object-fit: cover; border-radius: 150px 150px 22px 22px; box-shadow: 0 18px 50px rgba(9,43,53,.16); }
+    .ceo-photo { position: relative; z-index: 1; width: 72%; height: 76%; object-fit: contain; object-position: center; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(9,43,53,.16); }
     .ceo-placeholder { position: relative; z-index: 1; width: 68%; height: 76%; display: grid; place-items: center; border-radius: 150px 150px 22px 22px; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 4rem Manrope; }
     .ceo-caption { position: absolute; z-index: 2; bottom: 18px; left: 18px; padding: 12px 16px; border-radius: 13px; background: #fff; box-shadow: var(--shadow); font-weight: 800; }
     .ceo-caption small { display: block; color: var(--muted); font-weight: 600; font-size: .74rem; }
@@ -268,7 +268,7 @@
         <a href="#notifications">Notifications</a>
         <a href="#about">CEO &amp; About</a>
         <a href="#app">Download App</a>
-        <a class="admin-link" href="#admin" id="adminNav">Admin</a>
+        <a class="admin-link" href="./admin.html" id="adminNav">Admin</a>
         <a class="btn btn-dark" href="#app">Get the app <span aria-hidden="true">↓</span></a>
       </nav>
     </div>
@@ -338,14 +338,14 @@
       <div class="wrap about-grid">
         <div class="ceo-photo-wrap" id="ceoPhotoWrap">
           <div class="ceo-placeholder" id="ceoPlaceholder" aria-label="Muhammad Umar initials">MU</div>
-          <div class="ceo-caption">Muhammad Umar<small>Chief Executive Officer</small></div>
+          <div class="ceo-caption"><span id="ceoNameCaption">Muhammad Umar</span><small id="ceoTitleCaption">Chief Executive Officer</small></div>
         </div>
         <div class="about-copy">
           <div class="eyebrow">A message from our leadership</div>
           <h2>Learning with purpose. Growing together.</h2>
           <p id="ceoMessage">At Umar Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.</p>
           <div class="quote-mark">“</div>
-          <div class="ceo-sign">Muhammad Umar<span>CEO, Umar Science Academy</span></div>
+          <div class="ceo-sign"><span id="ceoSignName">Muhammad Umar</span><span id="ceoSignTitle">CEO, Umar Science Academy</span></div>
         </div>
       </div>
     </section>
@@ -447,10 +447,12 @@
           </div>
           <div class="admin-pane" id="profilePane">
             <h3>CEO profile</h3>
+            <p style="color:var(--muted);font-size:.85rem;margin:-7px 0 18px">Use the <a href="./admin.html" style="color:var(--teal);font-weight:700">dedicated Admin page</a> to upload and manage a compressed CEO photo.</p>
             <form id="profileForm">
               <div class="form-grid">
-                <div class="field full"><label for="ceoPhotoUrl">Photo URL (or upload an image below)</label><input id="ceoPhotoUrl" type="url" placeholder="https://..."></div>
-                <div class="field full"><label for="ceoPhotoFile">Upload CEO photo to Firebase Storage</label><input id="ceoPhotoFile" type="file" accept="image/*"></div>
+                <div class="field full"><label for="ceoName">CEO name</label><input id="ceoName" maxlength="100"></div>
+                <div class="field full"><label for="ceoDesignation">Designation / title</label><input id="ceoDesignation" maxlength="100"></div>
+                <div class="field full"><label for="ceoPhotoUrl">Direct CEO photo URL</label><input id="ceoPhotoUrl" type="url" placeholder="https://..."></div>
                 <div class="field full"><label for="ceoBio">CEO message / bio</label><textarea id="ceoBio"></textarea></div>
               </div>
               <div class="form-actions"><button class="btn btn-dark" type="submit">Save CEO profile</button></div>
@@ -532,6 +534,8 @@
       logoUrl: "./logo.png",
       logoContentType: "image/png",
       ceoPhotoUrl: "",
+      ceoName: "Muhammad Umar",
+      ceoDesignation: "Chief Executive Officer",
       ceoBio: "At Umar Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.",
       apkUrl: "",
       appVersion: "",
@@ -608,18 +612,31 @@
 
     function renderContent() {
       renderAcademyLogo();
+      const ceoName = normalizeAcademySpelling(state.content.ceoName || defaultContent.ceoName);
+      const ceoDesignation = normalizeAcademySpelling(state.content.ceoDesignation || defaultContent.ceoDesignation);
+      $("#ceoNameCaption").textContent = ceoName;
+      $("#ceoTitleCaption").textContent = ceoDesignation;
+      $("#ceoSignName").textContent = ceoName;
+      $("#ceoSignTitle").textContent = `${ceoDesignation}, Umar Science Academy`;
+      const initials = ceoName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part.charAt(0).toUpperCase()).join("") || "US";
+      $("#ceoPlaceholder").textContent = initials;
+      $("#ceoPlaceholder").setAttribute("aria-label", `${ceoName} initials`);
       $("#ceoMessage").textContent = normalizeAcademySpelling(state.content.ceoBio || defaultContent.ceoBio);
-      const photoUrl = state.content.ceoPhotoUrl;
+      const photoUrl = state.content.ceoPhotoUrl || state.content.ceoPhotoDataUrl || "";
       const oldPhoto = $("#ceoPhotoWrap .ceo-photo");
       if (oldPhoto) oldPhoto.remove();
       $("#ceoPlaceholder").hidden = false;
       if (photoUrl) {
         const image = document.createElement("img");
         image.className = "ceo-photo";
-        image.alt = "Muhammad Umar, CEO of Umar Science Academy";
+        image.alt = `${ceoName}, ${ceoDesignation} at Umar Science Academy`;
         image.src = photoUrl;
-        image.addEventListener("error", () => { image.remove(); $("#ceoPlaceholder").hidden = false; });
-        image.addEventListener("load", () => { $("#ceoPlaceholder").hidden = true; });
+        image.addEventListener("error", () => {
+          if (!image.isConnected) return;
+          image.remove();
+          $("#ceoPlaceholder").hidden = false;
+        });
+        image.addEventListener("load", () => { if (image.isConnected) $("#ceoPlaceholder").hidden = true; });
         $("#ceoPhotoWrap").prepend(image);
       }
       const apkButton = $("#apkButton");
@@ -697,7 +714,10 @@
           renderContent();
           if (snapshot.exists()) {
             $("#academyLogoFile").value = "";
-            $("#ceoPhotoUrl").value = state.content.ceoPhotoUrl || "";
+            const savedCeoPhoto = state.content.ceoPhotoUrl || "";
+            $("#ceoPhotoUrl").value = savedCeoPhoto.startsWith("data:image/") ? "" : savedCeoPhoto;
+            $("#ceoName").value = normalizeAcademySpelling(state.content.ceoName || defaultContent.ceoName);
+            $("#ceoDesignation").value = normalizeAcademySpelling(state.content.ceoDesignation || defaultContent.ceoDesignation);
             $("#ceoBio").value = normalizeAcademySpelling(state.content.ceoBio || "");
             $("#apkUrl").value = state.content.apkUrl || "";
             $("#appVersion").value = state.content.appVersion || "";
@@ -721,7 +741,6 @@
         $("#menuToggle").setAttribute("aria-expanded", "false");
       }
     });
-    $("#adminNav").addEventListener("click", () => $("#admin").classList.add("open"));
     $("#togglePassword").addEventListener("click", event => {
       const password = $("#loginPassword");
       const showing = password.type === "password";
@@ -867,11 +886,16 @@
       const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true;
       try {
-        let photoUrl = $("#ceoPhotoUrl").value.trim();
-        const file = $("#ceoPhotoFile").files[0];
-        if (file) photoUrl = await uploadFile(file, `academy/ceo/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
-        await saveContent({ ceoPhotoUrl: photoUrl, ceoBio: normalizeAcademySpelling($("#ceoBio").value.trim()) || defaultContent.ceoBio });
-        $("#ceoPhotoUrl").value = photoUrl; $("#ceoPhotoFile").value = "";
+        const enteredPhotoUrl = $("#ceoPhotoUrl").value.trim();
+        const savedPhoto = state.content.ceoPhotoUrl || "";
+        const photoUrl = enteredPhotoUrl || (savedPhoto.startsWith("data:image/") ? savedPhoto : "");
+        await saveContent({
+          ceoPhotoUrl: photoUrl,
+          ceoName: normalizeAcademySpelling($("#ceoName").value.trim()) || defaultContent.ceoName,
+          ceoDesignation: normalizeAcademySpelling($("#ceoDesignation").value.trim()) || defaultContent.ceoDesignation,
+          ceoBio: normalizeAcademySpelling($("#ceoBio").value.trim()) || defaultContent.ceoBio
+        });
+        $("#ceoPhotoUrl").value = photoUrl;
         setStatus("CEO profile updated and published live.", "success");
       } catch (error) { setStatus(`Could not update CEO profile: ${error.message}`, "error"); }
       finally { button.disabled = false; }

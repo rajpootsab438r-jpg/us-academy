@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b35">
+  <meta name="description" content="Manage Umar Science Academy classes, notices, profile, branding, and app release.">
+  <title>Admin · Umar Science Academy</title>
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102b32;
+      --muted: #64777b;
+      --deep: #092b35;
+      --deep-2: #104652;
+      --teal: #18a997;
+      --mint: #e2f5ee;
+      --paper: #f5f8f6;
+      --line: #e1e9e5;
+      --white: #fff;
+      --danger: #b54242;
+      --shadow: 0 16px 45px rgba(9, 43, 53, .08);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 15px/1.55 "DM Sans", sans-serif; }
+    h1, h2, h3 { margin: 0; font-family: Manrope, sans-serif; line-height: 1.2; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .58; cursor: wait; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+    .topbar-inner { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo { position: relative; width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: #fff; }
+    .brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+    .logo-fallback { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; background: linear-gradient(145deg, #1bb89f, #087267); font: 800 15px Manrope, sans-serif; }
+    .brand-name { font: 800 .85rem/1.2 Manrope, sans-serif; letter-spacing: .01em; }
+    .brand-name small { display: block; margin-top: 4px; color: var(--muted); font: 600 .72rem "DM Sans", sans-serif; }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .text-link { color: #426065; font-size: .86rem; font-weight: 700; }
+    .text-link:hover { color: var(--teal); }
+    .button { display: inline-flex; min-height: 43px; justify-content: center; align-items: center; gap: 8px; padding: 0 16px; border: 0; border-radius: 11px; color: #fff; background: var(--teal); font-weight: 800; transition: transform .16s, background .16s; }
+    .button:hover { transform: translateY(-1px); background: #118e7f; }
+    .button-dark { background: var(--deep); }
+    .button-dark:hover { background: var(--deep-2); }
+    .button-light { color: var(--deep); background: var(--mint); }
+    .button-light:hover { background: #d3eee4; }
+    .button-danger { color: var(--danger); background: #fff0ef; }
+    .button-danger:hover { background: #ffe2df; }
+    .hero { padding: 42px 0 28px; color: #fff; background: radial-gradient(ellipse at 86% 20%, rgba(35,179,156,.22), transparent 34%), linear-gradient(120deg, #082a34, #10424a 68%, #0c5d58); }
+    .hero-inner { display: flex; justify-content: space-between; align-items: end; gap: 25px; }
+    .eyebrow { color: #87e2cc; font-size: .73rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .hero h1 { margin-top: 8px; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.055em; }
+    .hero p { max-width: 590px; margin: 10px 0 0; color: rgba(255,255,255,.74); }
+    .connection { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 30px; color: rgba(255,255,255,.83); background: rgba(255,255,255,.08); white-space: nowrap; font-size: .76rem; }
+    .connection-dot { width: 8px; height: 8px; border-radius: 50%; background: #e7ae4b; }
+    .connection.live .connection-dot { background: #70e1c4; }
+    main { padding: 26px 0 70px; }
+    .status { min-height: 22px; margin: 0 0 14px; color: var(--muted); font-size: .85rem; }
+    .status.error { color: var(--danger); }
+    .status.success { color: #087c6e; }
+    .login-card, .panel, .dashboard-head { border: 1px solid var(--line); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); }
+    .login-card { max-width: 470px; margin: 28px auto; padding: clamp(22px, 5vw, 34px); }
+    .login-card h2 { margin-bottom: 7px; font-size: 1.45rem; }
+    .login-card > p { margin: 0 0 22px; color: var(--muted); font-size: .87rem; }
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field + .field { margin-top: 14px; }
+    .field label { color: #40575c; font-size: .78rem; font-weight: 800; }
+    .field input, .field textarea, .field select { width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #d5e1dc; border-radius: 10px; outline: 0; color: var(--ink); background: #fbfdfc; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(24,169,151,.12); }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field small, .hint { color: var(--muted); font-size: .75rem; }
+    .photo-editor { display: flex; align-items: center; gap: 18px; }
+    .photo-frame { width: 148px; height: 174px; flex: 0 0 148px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, #e2f5ee, #c2e9dc); }
+    .photo-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
+    .photo-placeholder { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 2.4rem Manrope, sans-serif; }
+    .photo-tools { display: grid; gap: 9px; min-width: 0; }
+    .password-row { display: flex; min-width: 0; }
+    .password-row input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .password-toggle { padding: 0 13px; border: 1px solid #d5e1dc; border-left: 0; border-radius: 0 10px 10px 0; color: var(--deep); background: #eef5f2; font-size: .78rem; font-weight: 800; }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 17px; }
+    .login-card .button { width: 100%; margin-top: 20px; }
+    .dashboard-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 22px; margin-bottom: 16px; }
+    .dashboard-head h2 { font-size: 1.18rem; }
+    .dashboard-head p { margin: 4px 0 0; color: var(--muted); font-size: .82rem; }
+    .tabs { display: flex; gap: 8px; padding: 7px; margin: 0 0 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; background: #eaf1ee; }
+    .tab { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border: 0; border-radius: 9px; color: #536a6e; background: transparent; font-size: .82rem; font-weight: 800; }
+    .tab.active { color: #fff; background: var(--deep); }
+    .panel { display: none; padding: clamp(18px, 3vw, 27px); }
+    .panel.active { display: block; }
+    .panel h3 { margin-bottom: 18px; font-size: 1.12rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .grid .field + .field { margin-top: 0; }
+    .full { grid-column: 1 / -1; }
+    .record-list { display: grid; gap: 9px; margin-top: 21px; }
+    .record { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px; border: 1px solid #e8efeb; border-radius: 12px; background: #f7faf8; }
+    .record strong { display: block; font-size: .87rem; }
+    .record small { display: block; margin-top: 3px; color: var(--muted); font-size: .76rem; }
+    .record-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+    .mini-button { min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--deep); background: #fff; font-size: .75rem; font-weight: 800; }
+    .mini-button.delete { color: var(--danger); }
+    .empty { padding: 18px; border: 1px dashed #cfdcd6; border-radius: 11px; color: var(--muted); text-align: center; font-size: .84rem; }
+    .section-note { margin: -7px 0 18px; color: var(--muted); font-size: .84rem; }
+    .file-hint { margin-top: 5px; }
+    .footer { padding: 22px 0; color: #b9c9c5; background: #071f27; font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; }
+    .footer strong { color: white; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 28px, 560px); }
+      .topbar-inner { min-height: 68px; }
+      .top-actions { gap: 9px; }
+      .text-link { font-size: .78rem; }
+      .top-actions .button { min-height: 38px; padding: 0 11px; font-size: .78rem; }
+      .hero { padding: 32px 0 25px; }
+      .hero-inner { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .dashboard-head { align-items: flex-start; flex-direction: column; }
+      .dashboard-head > .button { align-self: stretch; }
+      .record { align-items: flex-start; flex-direction: column; }
+      .record-actions { width: 100%; }
+      .mini-button { flex: 1; }
+      .photo-editor { align-items: flex-start; flex-direction: column; }
+      .photo-frame { width: 132px; height: 158px; flex-basis: 158px; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (max-width: 440px) {
+      .grid { grid-template-columns: 1fr; }
+      .full { grid-column: auto; }
+      .brand-name { font-size: .75rem; }
+      .brand-logo { width: 40px; height: 40px; flex-basis: 40px; }
+      .connection { font-size: .72rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Umar Science Academy main website">
+        <span class="brand-logo">
+          <img src="./logo.png" alt="Umar Science Academy logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="logo-fallback" hidden aria-hidden="true">US</span>
+        </span>
+        <span class="brand-name">UMAR SCIENCE ACADEMY<small>Mari Khurd · Admin</small></span>
+      </a>
+      <div class="top-actions">
+        <a class="text-link" href="./index.html">View website ↗</a>
+        <button class="button button-light" id="headerSignOut" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Academy management</div>
+        <h1>US Academy Admin</h1>
+        <p>Manage the classes, notifications, leadership profile, logo, and app release published on the main website.</p>
+      </div>
+      <div class="connection" id="connection"><span class="connection-dot"></span><span id="connectionText">Connecting to Firebase…</span></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <section class="login-card" id="loginView" aria-labelledby="loginHeading">
+      <h2 id="loginHeading">Administrator sign in</h2>
+      <p>Sign in with the configured academy admin username and password.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="password-row">
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+            <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+          </div>
+        </div>
+        <button class="button button-dark" type="submit">Sign in</button>
+      </form>
+      <p class="hint" style="margin:16px 0 0">The username is an alias for the verified Firebase admin email; no password is stored in this page.</p>
+    </section>
+
+    <section id="dashboard" hidden aria-label="Academy admin dashboard">
+      <div class="dashboard-head">
+        <div><h2>Content dashboard</h2><p>Signed in as <strong id="signedInEmail"></strong>. Updates sync to the public site.</p></div>
+        <button class="button button-light" id="signOutButton" type="button">Sign out</button>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Manage academy content">
+        <button class="tab active" id="classesTab" type="button" role="tab" aria-selected="true" data-panel="classesPanel">Classes &amp; timings</button>
+        <button class="tab" id="noticesTab" type="button" role="tab" aria-selected="false" data-panel="noticesPanel">Notifications</button>
+        <button class="tab" id="profileTab" type="button" role="tab" aria-selected="false" data-panel="profilePanel">CEO profile</button>
+        <button class="tab" id="logoTab" type="button" role="tab" aria-selected="false" data-panel="logoPanel">Academy logo</button>
+        <button class="tab" id="appTab" type="button" role="tab" aria-selected="false" data-panel="appPanel">App download</button>
+      </div>
+
+      <section class="panel active" id="classesPanel" role="tabpanel" aria-labelledby="classesTab">
+        <h3 id="classFormHeading">Add a class</h3>
+        <form id="classForm">
+          <input id="classId" type="hidden">
+          <div class="grid">
+            <div class="field"><label for="className">Class name</label><input id="className" required placeholder="e.g. Matric 9th"></div>
+            <div class="field"><label for="classLevel">Level / group</label><input id="classLevel" placeholder="e.g. Matric"></div>
+            <div class="field"><label for="classTiming">Class timing</label><input id="classTiming" required placeholder="e.g. 3:00 PM – 4:30 PM"></div>
+            <div class="field"><label for="classSubjects">Subjects (comma separated)</label><input id="classSubjects" placeholder="Physics, Chemistry, Mathematics"></div>
+            <div class="field full"><label for="classSchedule">Daily schedule (one per line: Day | Subject | Time)</label><textarea id="classSchedule" placeholder="Monday | Physics | 3:00–3:45 PM&#10;Tuesday | Chemistry | 3:00–3:45 PM"></textarea></div>
+          </div>
+          <div class="form-actions"><button class="button button-dark" type="submit">Save class</button><button class="button button-light" id="cancelClassEdit" type="button" hidden>Cancel edit</button></div>
+        </form>
+        <div class="record-list" id="classList" aria-live="polite"><div class="empty">Loading classes…</div></div>
+      </section>
+
+      <section class="panel" id="noticesPanel" role="tabpanel" aria-labelledby="noticesTab">
+        <h3 id="noticeFormHeading">Post a notification</h3>
+        <form id="noticeForm">
+          <input id="noticeId" type="hidden">
+          <div class="grid">
+            <div class="field"><label for="noticeTitle">Title</label><input id="noticeTitle" required></div>
+            <div class="field"><label for="noticeCategory">Category</label><select id="noticeCategory"><option>General</option><option>Test</option><option>Fee</option><option>Holiday</option><option>Important</option></select></div>
+            <div class="field"><label for="noticeDate">Date</label><input id="noticeDate" type="date"></div>
+            <div class="field"><label for="noticePinned">Priority</label><select id="noticePinned"><option value="false">Latest</option><option value="true">Pin to top</option></select></div>
+            <div class="field full"><label for="noticeMessage">Message</label><textarea id="noticeMessage" required></textarea></div>
+          </div>
+          <div class="form-actions"><button class="button button-dark" type="submit">Save notification</button><button class="button button-light" id="cancelNoticeEdit" type="button" hidden>Cancel edit</button></div>
+        </form>
+        <div class="record-list" id="noticeList" aria-live="polite"><div class="empty">Loading notifications…</div></div>
+      </section>
+
+      <section class="panel" id="profilePanel" role="tabpanel" aria-labelledby="profileTab">
+        <h3>CEO profile</h3>
+        <form id="profileForm">
+          <div class="grid">
+            <div class="field full"><label for="ceoName">CEO name</label><input id="ceoName" maxlength="100" placeholder="e.g. Muhammad Umar"></div>
+            <div class="field full"><label for="ceoDesignation">Designation / title</label><input id="ceoDesignation" maxlength="100" placeholder="e.g. Chief Executive Officer"></div>
+            <div class="field full">
+              <label>CEO picture preview</label>
+              <div class="photo-editor">
+                <div class="photo-frame">
+                  <img id="ceoPhotoPreview" alt="CEO photo preview" hidden>
+                  <div class="photo-placeholder" id="ceoPhotoPlaceholder" aria-label="CEO initials">MU</div>
+                </div>
+                <div class="photo-tools">
+                  <div class="field"><label for="ceoPhotoFile">Upload a personal photo</label><input id="ceoPhotoFile" type="file" accept="image/*"><small class="file-hint">Images are resized and compressed to a Firestore-friendly Data URL (maximum 450 KB).</small></div>
+                  <button class="button button-light" id="removeCeoPhoto" type="button">Remove CEO Photo</button>
+                </div>
+              </div>
+            </div>
+            <div class="field full"><label for="ceoPhotoUrl">Or paste a direct image URL</label><input id="ceoPhotoUrl" type="url" placeholder="https://…"></div>
+            <div class="field full"><label for="ceoBio">CEO message</label><textarea id="ceoBio"></textarea></div>
+          </div>
+          <div class="form-actions"><button class="button button-dark" type="submit">Save CEO profile</button></div>
+        </form>
+      </section>
+
+      <section class="panel" id="logoPanel" role="tabpanel" aria-labelledby="logoTab">
+        <h3>Academy logo</h3>
+        <p class="section-note">The published logo is used in the main website navigation, hero, footer, and browser tab.</p>
+        <form id="logoForm">
+          <div class="grid"><div class="field full"><label for="academyLogoFile">Upload a new academy logo</label><input id="academyLogoFile" type="file" accept="image/*" required><small class="file-hint">Choose an image under 100 MB. The default logo is ./logo.png.</small></div></div>
+          <div class="form-actions"><button class="button button-dark" type="submit">Upload &amp; publish</button><button class="button button-light" id="resetLogoButton" type="button">Restore default logo</button></div>
+        </form>
+      </section>
+
+      <section class="panel" id="appPanel" role="tabpanel" aria-labelledby="appTab">
+        <h3>US Academy app release</h3>
+        <form id="appForm">
+          <div class="grid">
+            <div class="field full"><label for="apkUrl">APK download URL (direct link)</label><input id="apkUrl" type="url" placeholder="https://…"></div>
+            <div class="field full"><label for="apkFile">Or upload an APK</label><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"><small class="file-hint">APK files under 100 MB are supported.</small></div>
+            <div class="field"><label for="appVersion">Version</label><input id="appVersion" placeholder="e.g. 1.2.0"></div>
+            <div class="field"><label for="releaseNotes">Release notes</label><textarea id="releaseNotes" placeholder="What changed in this version?"></textarea></div>
+          </div>
+          <div class="form-actions"><button class="button button-dark" type="submit">Save app details</button></div>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><span><strong>UMAR SCIENCE ACADEMY</strong> · Mari Khurd</span><span>© <span id="year"></span> Umar Science Academy</span></div></footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyChXF_-h_6BmuGz_4cLtkY44Qw_n0RRJzw",
+      authDomain: "us-academy-1.firebaseapp.com",
+      projectId: "us-academy-1",
+      storageBucket: "us-academy-1.firebasestorage.app",
+      messagingSenderId: "926113448964",
+      appId: "1:926113448964:web:91877474cd2cf9fa59a151",
+      measurementId: "G-223QC79HMY"
+    };
+    const ADMIN_USERNAME = "admin";
+    const ADMIN_EMAIL = "admin@example.com";
+    const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
+    const defaultContent = {
+      logoUrl: "./logo.png",
+      logoContentType: "image/png",
+      ceoPhotoUrl: "",
+      ceoName: "Muhammad Umar",
+      ceoDesignation: "Chief Executive Officer",
+      ceoBio: "At Umar Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.",
+      apkUrl: "",
+      appVersion: "",
+      releaseNotes: ""
+    };
+    const state = {
+      auth: null,
+      db: null,
+      storage: null,
+      user: null,
+      classes: [],
+      notices: [],
+      content: { ...defaultContent },
+      stopListeners: [],
+      authIssue: "",
+      pendingCeoPhotoDataUrl: "",
+      removeCeoPhotoRequested: false
+    };
+    const $ = selector => document.querySelector(selector);
+    const normalizeAcademySpelling = value => String(value ?? "").replace(/\b\u0055mer\b/gi, "Umar");
+    const escapeHTML = value => normalizeAcademySpelling(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const setStatus = (message, type = "") => {
+      const el = $("#status");
+      el.textContent = normalizeAcademySpelling(message);
+      el.className = `status ${type}`.trim();
+    };
+    const setConnection = (message, live = false) => {
+      $("#connectionText").textContent = message;
+      $("#connection").classList.toggle("live", live);
+    };
+    const normalizeList = value => Array.isArray(value) ? value : String(value || "").split(",").map(item => item.trim()).filter(Boolean);
+    const formatDate = value => {
+      if (!value) return "";
+      const date = new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    };
+
+    function requireAdmin() {
+      if (!state.db || !state.user || !state.user.emailVerified || state.user.email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        throw new Error("Sign in with the verified academy admin account before saving.");
+      }
+    }
+
+    function stopDataListeners() {
+      state.stopListeners.forEach(stop => stop());
+      state.stopListeners = [];
+    }
+
+    function renderClasses() {
+      $("#classList").innerHTML = state.classes.map(item => `<div class="record">
+        <div><strong>${escapeHTML(item.name || "Untitled class")}</strong><small>${escapeHTML(item.level || "Academy class")} · ${escapeHTML(item.timing || "No timing set")}</small></div>
+        <div class="record-actions"><button class="mini-button" type="button" data-edit-class="${escapeHTML(item.id)}">Edit</button><button class="mini-button delete" type="button" data-delete-class="${escapeHTML(item.id)}">Delete</button></div>
+      </div>`).join("") || '<div class="empty">No academy classes added yet.</div>';
+    }
+
+    function renderNotices() {
+      const sorted = [...state.notices].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || String(b.date || "").localeCompare(String(a.date || "")));
+      $("#noticeList").innerHTML = sorted.map(item => `<div class="record">
+        <div><strong>${escapeHTML(item.title || "Untitled notification")}</strong><small>${escapeHTML(item.category || "General")} · ${escapeHTML(formatDate(item.date))}${item.pinned ? " · Pinned" : ""}</small></div>
+        <div class="record-actions"><button class="mini-button" type="button" data-edit-notice="${escapeHTML(item.id)}">Edit</button><button class="mini-button delete" type="button" data-delete-notice="${escapeHTML(item.id)}">Delete</button></div>
+      </div>`).join("") || '<div class="empty">No notifications have been posted yet.</div>';
+    }
+
+    function loadContentForm() {
+      $("#ceoName").value = normalizeAcademySpelling(state.content.ceoName || defaultContent.ceoName);
+      $("#ceoDesignation").value = normalizeAcademySpelling(state.content.ceoDesignation || defaultContent.ceoDesignation);
+      const savedPhoto = state.content.ceoPhotoUrl || "";
+      if (!state.pendingCeoPhotoDataUrl && !state.removeCeoPhotoRequested) {
+        $("#ceoPhotoUrl").value = savedPhoto.startsWith("data:image/") ? "" : savedPhoto;
+      }
+      $("#ceoBio").value = normalizeAcademySpelling(state.content.ceoBio || defaultContent.ceoBio);
+      $("#apkUrl").value = state.content.apkUrl || "";
+      $("#appVersion").value = state.content.appVersion || "";
+      $("#releaseNotes").value = normalizeAcademySpelling(state.content.releaseNotes || "");
+      renderCeoPhotoPreview();
+    }
+
+    function renderCeoPhotoPreview() {
+      const image = $("#ceoPhotoPreview");
+      const placeholder = $("#ceoPhotoPlaceholder");
+      const name = normalizeAcademySpelling($("#ceoName").value || defaultContent.ceoName);
+      const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part.charAt(0).toUpperCase()).join("") || "US";
+      placeholder.textContent = initials;
+      placeholder.setAttribute("aria-label", `${name} initials`);
+      const photo = getCeoPhotoSource();
+      image.hidden = true;
+      placeholder.hidden = Boolean(photo);
+      if (!photo) return;
+      image.onload = () => {
+        if (getCeoPhotoSource() !== photo) return;
+        image.hidden = false;
+        placeholder.hidden = true;
+      };
+      image.onerror = () => {
+        if (getCeoPhotoSource() !== photo) return;
+        image.hidden = true;
+        placeholder.hidden = false;
+        setStatus("Could not load the CEO photo preview. Check the image or URL.", "error");
+      };
+      image.src = photo;
+    }
+
+    function getCeoPhotoSource() {
+      const savedPhoto = state.content.ceoPhotoUrl || "";
+      return state.removeCeoPhotoRequested ? "" : (state.pendingCeoPhotoDataUrl || $("#ceoPhotoUrl").value.trim() || savedPhoto);
+    }
+
+    function loadLocalImage(file) {
+      const objectUrl = URL.createObjectURL(file);
+      const image = new Image();
+      return new Promise((resolve, reject) => {
+        image.onload = () => resolve({
+          image,
+          width: image.naturalWidth,
+          height: image.naturalHeight,
+          release: () => URL.revokeObjectURL(objectUrl)
+        });
+        image.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error("The selected file could not be decoded as an image."));
+        };
+        image.src = objectUrl;
+      });
+    }
+
+    async function compressCeoPhoto(file) {
+      if (!file.type.startsWith("image/")) throw new Error("Choose a valid image file.");
+      const decoded = await loadLocalImage(file);
+      try {
+        if (!decoded.width || !decoded.height) throw new Error("The selected image has invalid dimensions.");
+        const maxDataUrlLength = 450 * 1024;
+        let scale = Math.min(1, 1000 / Math.max(decoded.width, decoded.height));
+        const qualities = [0.82, 0.7, 0.58, 0.48];
+        for (let resize = 0; resize < 12; resize += 1) {
+          const width = Math.max(1, Math.round(decoded.width * scale));
+          const height = Math.max(1, Math.round(decoded.height * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("Could not prepare the image for compression.");
+          context.fillStyle = "#ffffff";
+          context.fillRect(0, 0, width, height);
+          context.drawImage(decoded.image, 0, 0, width, height);
+          for (const quality of qualities) {
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            if (dataUrl.length <= maxDataUrlLength) return dataUrl;
+          }
+          scale *= 0.78;
+        }
+        throw new Error("Could not compress this image below 450 KB. Choose a smaller image.");
+      } finally {
+        decoded.release();
+      }
+    }
+
+    function renderAll() {
+      renderClasses();
+      renderNotices();
+      loadContentForm();
+    }
+
+    function parseSchedule(text) {
+      return text.split(/\r?\n/).map(line => line.split("|").map(part => part.trim())).filter(parts => parts.some(Boolean)).map(parts => ({
+        day: parts[0] || "",
+        subject: parts.length > 2 ? parts[1] : "",
+        time: parts.length > 2 ? parts.slice(2).join(" | ") : (parts[1] || "")
+      }));
+    }
+
+    async function saveContent(patch) {
+      requireAdmin();
+      const next = { ...state.content, ...patch };
+      await setDoc(doc(state.db, "site", "content"), next, { merge: true });
+      state.content = next;
+      loadContentForm();
+    }
+
+    async function uploadFile(file, path) {
+      requireAdmin();
+      if (file.size >= MAX_UPLOAD_BYTES) throw new Error("Choose a file smaller than 100 MB.");
+      const objectRef = ref(state.storage, path);
+      const contentType = path.startsWith("academy/app/")
+        ? "application/vnd.android.package-archive"
+        : (file.type || "application/octet-stream");
+      await uploadBytes(objectRef, file, { contentType });
+      return getDownloadURL(objectRef);
+    }
+
+    function storageFileName(file) {
+      return `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    }
+
+    function setLoggedIn(user) {
+      state.user = user;
+      $("#loginView").hidden = Boolean(user);
+      $("#dashboard").hidden = !user;
+      $("#headerSignOut").hidden = !user;
+      $("#signedInEmail").textContent = user ? user.email : "";
+    }
+
+    function startDataListeners() {
+      stopDataListeners();
+      state.stopListeners.push(onSnapshot(
+        query(collection(state.db, "classes"), orderBy("name")),
+        snapshot => { state.classes = snapshot.docs.map(item => ({ id: item.id, ...item.data() })); renderClasses(); },
+        error => { setConnection("Class updates unavailable"); setStatus(`Could not load classes: ${error.message}`, "error"); }
+      ));
+      state.stopListeners.push(onSnapshot(
+        collection(state.db, "notices"),
+        snapshot => { state.notices = snapshot.docs.map(item => ({ id: item.id, ...item.data() })); renderNotices(); },
+        error => { setConnection("Notification updates unavailable"); setStatus(`Could not load notifications: ${error.message}`, "error"); }
+      ));
+      state.stopListeners.push(onSnapshot(
+        doc(state.db, "site", "content"),
+        snapshot => {
+          state.content = snapshot.exists() ? { ...defaultContent, ...snapshot.data() } : { ...defaultContent };
+          loadContentForm();
+        },
+        error => { setConnection("Profile updates unavailable"); setStatus(`Could not load website profile: ${error.message}`, "error"); }
+      ));
+      setConnection("Live updates connected", true);
+    }
+
+    async function handleAuthState(user) {
+      if (!user) {
+        stopDataListeners();
+        setLoggedIn(null);
+        setConnection("Firebase ready · sign in", true);
+        if (state.authIssue) {
+          setStatus(state.authIssue, "error");
+          state.authIssue = "";
+        } else {
+          setStatus("Sign in to manage live website content.");
+        }
+        return;
+      }
+      const matchesAdmin = user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+      if (!matchesAdmin || !user.emailVerified) {
+        stopDataListeners();
+        setLoggedIn(null);
+        state.authIssue = !matchesAdmin
+          ? "This account is not the configured academy administrator."
+          : "Verify the academy admin email before using the dashboard.";
+        try {
+          await signOut(state.auth);
+        } catch (error) {
+          setStatus(`${state.authIssue} Could not sign out: ${error.message}`, "error");
+        }
+        return;
+      }
+      state.authIssue = "";
+      setLoggedIn(user);
+      setStatus("Signed in. Changes sync live to the main website.", "success");
+      startDataListeners();
+    }
+
+    function setupFirebase() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        state.auth = getAuth(app);
+        state.db = getFirestore(app);
+        state.storage = getStorage(app);
+        onAuthStateChanged(state.auth, handleAuthState, error => {
+          setConnection("Authentication unavailable");
+          setStatus(`Authentication error: ${error.message}`, "error");
+        });
+      } catch (error) {
+        setConnection("Firebase setup needs attention");
+        setStatus(`Could not initialize Firebase: ${error.message}`, "error");
+      }
+    }
+
+    document.querySelectorAll(".tab").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(tab => {
+        const active = tab === button;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll(".panel").forEach(panel => panel.classList.toggle("active", panel.id === button.dataset.panel));
+    }));
+
+    $("#togglePassword").addEventListener("click", event => {
+      const input = $("#loginPassword");
+      const reveal = input.type === "password";
+      input.type = reveal ? "text" : "password";
+      event.currentTarget.textContent = reveal ? "Hide" : "Show";
+      event.currentTarget.setAttribute("aria-label", `${reveal ? "Hide" : "Show"} password`);
+      event.currentTarget.setAttribute("aria-pressed", String(reveal));
+    });
+
+    $("#ceoName").addEventListener("input", renderCeoPhotoPreview);
+    $("#ceoPhotoUrl").addEventListener("input", event => {
+      state.pendingCeoPhotoDataUrl = "";
+      state.removeCeoPhotoRequested = false;
+      renderCeoPhotoPreview();
+    });
+    $("#ceoPhotoFile").addEventListener("change", async event => {
+      const input = event.currentTarget;
+      const file = input.files[0];
+      if (!file) return;
+      setStatus("Compressing CEO photo…");
+      try {
+        state.pendingCeoPhotoDataUrl = await compressCeoPhoto(file);
+        state.removeCeoPhotoRequested = false;
+        $("#ceoPhotoUrl").value = "";
+        renderCeoPhotoPreview();
+        setStatus("Photo compressed. Save the profile to publish it.", "success");
+      } catch (error) {
+        input.value = "";
+        setStatus(`Could not prepare CEO photo: ${error.message}`, "error");
+      }
+    });
+    $("#removeCeoPhoto").addEventListener("click", () => {
+      state.pendingCeoPhotoDataUrl = "";
+      state.removeCeoPhotoRequested = true;
+      $("#ceoPhotoFile").value = "";
+      $("#ceoPhotoUrl").value = "";
+      renderCeoPhotoPreview();
+      setStatus("CEO photo will be removed when you save the profile.");
+    });
+
+    $("#loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      state.authIssue = "";
+      setStatus("Signing in…");
+      try {
+        if (!state.auth) throw new Error("Firebase Authentication is unavailable.");
+        const username = $("#loginUsername").value.trim().toLowerCase();
+        if (username !== ADMIN_USERNAME.toLowerCase()) throw new Error("Incorrect username or password.");
+        await signInWithEmailAndPassword(state.auth, ADMIN_EMAIL, $("#loginPassword").value);
+      } catch (error) {
+        const invalidCredentials = ["auth/invalid-credential", "auth/user-not-found", "auth/wrong-password"].includes(error.code);
+        setStatus(invalidCredentials ? "Incorrect username or password." : `Sign-in failed: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    async function signOutAdmin() {
+      try {
+        if (state.auth) await signOut(state.auth);
+        setStatus("Signed out.");
+      } catch (error) {
+        setStatus(`Could not sign out: ${error.message}`, "error");
+      }
+    }
+    $("#signOutButton").addEventListener("click", signOutAdmin);
+    $("#headerSignOut").addEventListener("click", signOutAdmin);
+
+    $("#classForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        requireAdmin();
+        const id = $("#classId").value;
+        const data = {
+          name: normalizeAcademySpelling($("#className").value.trim()),
+          level: normalizeAcademySpelling($("#classLevel").value.trim()),
+          timing: normalizeAcademySpelling($("#classTiming").value.trim()),
+          subjects: $("#classSubjects").value.split(",").map(item => normalizeAcademySpelling(item.trim())).filter(Boolean),
+          schedule: parseSchedule(normalizeAcademySpelling($("#classSchedule").value)),
+          updatedAt: serverTimestamp()
+        };
+        if (id) await updateDoc(doc(state.db, "classes", id), data);
+        else await addDoc(collection(state.db, "classes"), { ...data, createdAt: serverTimestamp() });
+        event.currentTarget.reset();
+        $("#classId").value = "";
+        $("#classFormHeading").textContent = "Add a class";
+        $("#cancelClassEdit").hidden = true;
+        setStatus("Class saved and published to the main website.", "success");
+      } catch (error) {
+        setStatus(`Could not save class: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#cancelClassEdit").addEventListener("click", () => {
+      $("#classForm").reset();
+      $("#classId").value = "";
+      $("#classFormHeading").textContent = "Add a class";
+      $("#cancelClassEdit").hidden = true;
+    });
+
+    $("#noticeForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        requireAdmin();
+        const id = $("#noticeId").value;
+        const data = {
+          title: normalizeAcademySpelling($("#noticeTitle").value.trim()),
+          category: $("#noticeCategory").value,
+          message: normalizeAcademySpelling($("#noticeMessage").value.trim()),
+          date: $("#noticeDate").value || new Date().toISOString().slice(0, 10),
+          pinned: $("#noticePinned").value === "true",
+          updatedAt: serverTimestamp()
+        };
+        if (id) await updateDoc(doc(state.db, "notices", id), data);
+        else await addDoc(collection(state.db, "notices"), { ...data, createdAt: serverTimestamp() });
+        event.currentTarget.reset();
+        $("#noticeId").value = "";
+        $("#noticeFormHeading").textContent = "Post a notification";
+        $("#cancelNoticeEdit").hidden = true;
+        setStatus("Notification saved and published to the main website.", "success");
+      } catch (error) {
+        setStatus(`Could not save notification: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+    $("#cancelNoticeEdit").addEventListener("click", () => {
+      $("#noticeForm").reset();
+      $("#noticeId").value = "";
+      $("#noticeFormHeading").textContent = "Post a notification";
+      $("#cancelNoticeEdit").hidden = true;
+    });
+
+    $("#classList").addEventListener("click", async event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const editId = button.dataset.editClass;
+      const deleteId = button.dataset.deleteClass;
+      if (editId) {
+        const item = state.classes.find(entry => entry.id === editId);
+        if (!item) return;
+        $("#classId").value = item.id;
+        $("#className").value = normalizeAcademySpelling(item.name || "");
+        $("#classLevel").value = normalizeAcademySpelling(item.level || "");
+        $("#classTiming").value = normalizeAcademySpelling(item.timing || "");
+        $("#classSubjects").value = normalizeAcademySpelling(normalizeList(item.subjects).join(", "));
+        $("#classSchedule").value = normalizeAcademySpelling((item.schedule || []).map(slot => `${slot.day || ""} | ${slot.subject || ""} | ${slot.time || ""}`).join("\n"));
+        $("#classFormHeading").textContent = "Edit class";
+        $("#cancelClassEdit").hidden = false;
+        $("#classForm").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (deleteId && confirm("Delete this class and its timetable?")) {
+        try {
+          requireAdmin();
+          await deleteDoc(doc(state.db, "classes", deleteId));
+          setStatus("Class deleted.", "success");
+        } catch (error) {
+          setStatus(`Could not delete class: ${error.message}`, "error");
+        }
+      }
+    });
+
+    $("#noticeList").addEventListener("click", async event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const editId = button.dataset.editNotice;
+      const deleteId = button.dataset.deleteNotice;
+      if (editId) {
+        const item = state.notices.find(entry => entry.id === editId);
+        if (!item) return;
+        $("#noticeId").value = item.id;
+        $("#noticeTitle").value = normalizeAcademySpelling(item.title || "");
+        $("#noticeCategory").value = item.category || "General";
+        $("#noticeDate").value = item.date || "";
+        $("#noticePinned").value = String(Boolean(item.pinned));
+        $("#noticeMessage").value = normalizeAcademySpelling(item.message || "");
+        $("#noticeFormHeading").textContent = "Edit notification";
+        $("#cancelNoticeEdit").hidden = false;
+        $("#noticeForm").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (deleteId && confirm("Delete this notification?")) {
+        try {
+          requireAdmin();
+          await deleteDoc(doc(state.db, "notices", deleteId));
+          setStatus("Notification deleted.", "success");
+        } catch (error) {
+          setStatus(`Could not delete notification: ${error.message}`, "error");
+        }
+      }
+    });
+
+    $("#profileForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        const photo = state.removeCeoPhotoRequested
+          ? ""
+          : (state.pendingCeoPhotoDataUrl || $("#ceoPhotoUrl").value.trim() || state.content.ceoPhotoUrl || "");
+        if (photo.startsWith("data:image/") && photo.length > 450 * 1024) {
+          throw new Error("The CEO photo is too large for Cloud Firestore. Choose or compress a smaller image.");
+        }
+        await saveContent({
+          ceoPhotoUrl: photo,
+          ceoName: normalizeAcademySpelling($("#ceoName").value.trim()) || defaultContent.ceoName,
+          ceoDesignation: normalizeAcademySpelling($("#ceoDesignation").value.trim()) || defaultContent.ceoDesignation,
+          ceoBio: normalizeAcademySpelling($("#ceoBio").value.trim()) || defaultContent.ceoBio
+        });
+        state.pendingCeoPhotoDataUrl = "";
+        state.removeCeoPhotoRequested = false;
+        $("#ceoPhotoFile").value = "";
+        loadContentForm();
+        setStatus("CEO details and photo saved to Cloud Firestore and published to the main website.", "success");
+      } catch (error) {
+        setStatus(`Could not save CEO profile: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("#logoForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      const file = $("#academyLogoFile").files[0];
+      if (!file) return setStatus("Choose an image file to upload.", "error");
+      if (!file.type.startsWith("image/")) return setStatus("The academy logo must be an image file.", "error");
+      button.disabled = true;
+      try {
+        const logoUrl = await uploadFile(file, `academy/logo/${storageFileName(file)}`);
+        await saveContent({ logoUrl, logoContentType: file.type || "image/png" });
+        $("#academyLogoFile").value = "";
+        setStatus("Academy logo updated on the main website.", "success");
+      } catch (error) {
+        setStatus(`Could not update the academy logo: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("#resetLogoButton").addEventListener("click", async () => {
+      try {
+        await saveContent({ logoUrl: "./logo.png", logoContentType: "image/png" });
+        $("#academyLogoFile").value = "";
+        setStatus("Default academy logo restored on the main website.", "success");
+      } catch (error) {
+        setStatus(`Could not restore the default logo: ${error.message}`, "error");
+      }
+    });
+
+    $("#appForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        let apkUrl = $("#apkUrl").value.trim();
+        const file = $("#apkFile").files[0];
+        if (file) {
+          if (!file.name.toLowerCase().endsWith(".apk")) throw new Error("Choose a file with the .apk extension.");
+          apkUrl = await uploadFile(file, `academy/app/${storageFileName(file)}`);
+        }
+        await saveContent({
+          apkUrl,
+          appVersion: normalizeAcademySpelling($("#appVersion").value.trim()),
+          releaseNotes: normalizeAcademySpelling($("#releaseNotes").value.trim())
+        });
+        $("#apkUrl").value = apkUrl;
+        $("#apkFile").value = "";
+        setStatus("App download details updated on the main website.", "success");
+      } catch (error) {
+        setStatus(`Could not update app details: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    $("#year").textContent = new Date().getFullYear();
+    setConnection("Connecting to Firebase…");
+    setupFirebase();
+  </script>
+</body>
+</html>
