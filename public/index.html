@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#092b35">
+  <meta name="description" content="Umer Science Academy, Mari Khurd — empowering minds through science. View class timings, academy notices, and download the US Academy app.">
+  <title>Umer Science Academy | Mari Khurd</title>
+  <link id="academyFavicon" rel="icon" type="image/png" href="./logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #102b32;
+      --muted: #64777b;
+      --deep: #092b35;
+      --deep-2: #104652;
+      --teal: #18a997;
+      --mint: #dff6ee;
+      --paper: #f7faf8;
+      --line: #e4ece8;
+      --white: #fff;
+      --gold: #f3ba5c;
+      --shadow: 0 18px 55px rgba(9, 43, 53, .10);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "DM Sans", sans-serif; line-height: 1.6; }
+    h1, h2, h3, h4 { font-family: Manrope, sans-serif; line-height: 1.2; margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { color: var(--teal); font-weight: 800; font-size: .76rem; letter-spacing: .16em; text-transform: uppercase; }
+    .section { padding: 92px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; margin-top: 9px; }
+    .section-head p { max-width: 470px; color: var(--muted); margin: 0; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--teal); color: #fff; font-weight: 700; cursor: pointer; transition: transform .18s, background .18s; }
+    .btn:hover { transform: translateY(-2px); background: #118e7f; }
+    .btn:disabled { opacity: .6; cursor: wait; transform: none; }
+    .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,.35); color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .btn-dark { background: var(--deep); }
+    .btn-light { background: #eaf6f2; color: var(--deep); }
+    .btn-light:hover { background: #d8eee7; }
+    .icon { width: 20px; height: 20px; display: inline-block; vertical-align: middle; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(16,43,50,.08); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-logo-wrap { position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px; overflow: hidden; border: 1px solid rgba(16,43,50,.12); border-radius: 50%; background: #fff; box-shadow: 0 5px 15px rgba(9,43,53,.1); }
+    .brand-logo { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .brand-logo-fallback { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #1bb89f, #087267); font: 800 15px Manrope, sans-serif; }
+    .brand-logo-fallback[hidden] { display: none; }
+    .brand-name { font: 800 .82rem/1.2 Manrope, sans-serif; letter-spacing: .015em; }
+    .brand-name span { display: block; color: var(--muted); font: 600 .68rem "DM Sans", sans-serif; margin-top: 4px; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2vw, 25px); }
+    .nav-links a { color: #40575c; font-size: .84rem; font-weight: 700; white-space: nowrap; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links .admin-link { color: var(--teal); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--deep); font-size: 1.5rem; cursor: pointer; }
+    .hero { position: relative; overflow: hidden; color: white; background: radial-gradient(ellipse at 82% 45%, rgba(35,179,156,.22), transparent 34%), linear-gradient(120deg, #082a34, #10424a 65%, #0c5d58); }
+    .hero::after { content: ""; position: absolute; width: 420px; height: 420px; border: 1px solid rgba(255,255,255,.10); border-radius: 50%; right: 7%; top: 12%; box-shadow: 0 0 0 45px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.02); }
+    .hero-inner { position: relative; z-index: 1; min-height: 555px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 35px; padding-top: 36px; padding-bottom: 48px; }
+    .hero-copy { max-width: 670px; }
+    .hero .eyebrow { color: #7de1cb; }
+    .hero h1 { margin: 18px 0 20px; font-size: clamp(3rem, 6.3vw, 5.2rem); letter-spacing: -.075em; }
+    .hero h1 em { color: #77dfc8; font-style: normal; }
+    .hero-copy > p { max-width: 540px; color: rgba(255,255,255,.76); font-size: 1.1rem; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 30px; color: rgba(255,255,255,.76); font-size: .85rem; }
+    .hero-note strong { color: white; }
+    .hero-visual { position: relative; min-height: 370px; display: grid; place-items: center; }
+    .science-card { width: min(100%, 390px); padding: 25px; border-radius: 26px; border: 1px solid rgba(255,255,255,.2); background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.06)); backdrop-filter: blur(10px); box-shadow: 0 28px 80px rgba(0,0,0,.2); transform: rotate(2deg); }
+    .science-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 23px; }
+    .science-emblem { position: relative; width: 56px; height: 56px; flex: 0 0 56px; overflow: hidden; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; display: grid; place-items: center; background: #87e2cc; color: var(--deep); font: 800 1.2rem Manrope; }
+    .science-emblem img { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
+    .science-emblem .brand-logo-fallback { font-size: 17px; }
+    .science-pill { padding: 6px 11px; border-radius: 30px; background: rgba(255,255,255,.14); font-size: .72rem; }
+    .science-card h3 { font-size: 1.45rem; }
+    .science-card > p { margin: 7px 0 22px; color: rgba(255,255,255,.7); font-size: .85rem; }
+    .card-lines { display: grid; gap: 10px; }
+    .card-line { display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: rgba(4,27,34,.22); border-radius: 11px; font-size: .8rem; }
+    .line-dot { width: 8px; height: 8px; border-radius: 50%; background: #83e3c9; }
+    .hero-stamp { position: absolute; bottom: 12px; left: 0; padding: 14px 18px; color: var(--ink); background: #fff; border-radius: 14px; box-shadow: var(--shadow); font-size: .82rem; font-weight: 700; transform: rotate(-4deg); }
+    .hero-stamp span { display: block; color: var(--muted); font-weight: 500; font-size: .72rem; }
+    .quick-strip { position: relative; z-index: 2; margin-top: -1px; background: #fff; border-bottom: 1px solid var(--line); }
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .quick-item { display: flex; align-items: center; gap: 14px; padding: 22px 26px; border-right: 1px solid var(--line); }
+    .quick-item:first-child { padding-left: 0; }
+    .quick-item:last-child { border: 0; }
+    .quick-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: var(--mint); color: #078472; font-size: 1.15rem; }
+    .quick-item strong { display: block; font-size: .88rem; }
+    .quick-item small { color: var(--muted); }
+    .classes-section { background: var(--paper); }
+    .class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .class-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 7px 25px rgba(9,43,53,.035); }
+    .class-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .class-card h3 { font-size: 1.15rem; }
+    .class-level { color: var(--muted); font-size: .78rem; margin-top: 4px; }
+    .class-number { width: 38px; height: 38px; display: grid; place-items: center; flex-shrink: 0; border-radius: 12px; background: var(--mint); color: #087c6e; font-weight: 800; }
+    .class-time { display: flex; gap: 9px; align-items: center; padding: 12px 0; margin: 16px 0 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 700; font-size: .87rem; }
+    .class-time span { color: var(--teal); }
+    .class-card h4 { font: 800 .72rem "DM Sans", sans-serif; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+    .subject-list { margin: 8px 0 0; color: #455e62; font-size: .82rem; }
+    .slot-list { padding: 0; margin: 11px 0 0; list-style: none; display: grid; gap: 7px; }
+    .slot-list li { display: flex; justify-content: space-between; gap: 10px; color: #52676b; font-size: .78rem; }
+    .slot-list time { color: var(--ink); font-weight: 700; white-space: nowrap; }
+    .empty-note { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px; background: white; border-radius: 18px; }
+    .notice-section { color: white; background: var(--deep); }
+    .notice-section .eyebrow { color: #7de1cb; }
+    .notice-section .section-head p { color: rgba(255,255,255,.66); }
+    .notice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .notice-card { min-height: 205px; padding: 22px; border: 1px solid rgba(255,255,255,.13); border-radius: 18px; background: rgba(255,255,255,.055); }
+    .notice-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+    .notice-badge { padding: 5px 10px; color: #a4f0de; background: rgba(24,169,151,.17); border-radius: 30px; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
+    .notice-date { color: rgba(255,255,255,.56); font-size: .75rem; }
+    .notice-card h3 { font-size: 1.08rem; margin-bottom: 9px; }
+    .notice-card p { margin: 0; color: rgba(255,255,255,.67); font-size: .85rem; white-space: pre-line; }
+    .pinned-label { color: var(--gold); font-size: .72rem; font-weight: 800; }
+    .about-section { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 64px; align-items: center; }
+    .ceo-photo-wrap { position: relative; min-height: 390px; border-radius: 28px; background: linear-gradient(140deg, #dff6ee, #a4ded1); overflow: hidden; display: grid; place-items: center; }
+    .ceo-photo-wrap::before { content: ""; position: absolute; width: 290px; height: 290px; border: 1px solid rgba(8,93,81,.16); border-radius: 50%; box-shadow: 0 0 0 34px rgba(8,93,81,.04), 0 0 0 68px rgba(8,93,81,.035); }
+    .ceo-photo { position: relative; z-index: 1; width: 68%; height: 76%; object-fit: cover; border-radius: 150px 150px 22px 22px; box-shadow: 0 18px 50px rgba(9,43,53,.16); }
+    .ceo-placeholder { position: relative; z-index: 1; width: 68%; height: 76%; display: grid; place-items: center; border-radius: 150px 150px 22px 22px; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 4rem Manrope; }
+    .ceo-caption { position: absolute; z-index: 2; bottom: 18px; left: 18px; padding: 12px 16px; border-radius: 13px; background: #fff; box-shadow: var(--shadow); font-weight: 800; }
+    .ceo-caption small { display: block; color: var(--muted); font-weight: 600; font-size: .74rem; }
+    .about-copy h2 { margin: 10px 0 18px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; }
+    .about-copy > p { color: var(--muted); font-size: 1rem; white-space: pre-line; }
+    .quote-mark { color: var(--teal); font: 800 4rem/1 Manrope; margin-top: 22px; }
+    .ceo-sign { font-weight: 800; margin-top: 10px; }
+    .ceo-sign span { display: block; color: var(--muted); font-size: .82rem; font-weight: 500; }
+    .app-section { background: #eaf5f1; }
+    .app-panel { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 50px; padding: clamp(28px, 6vw, 64px); border-radius: 28px; color: white; background: linear-gradient(120deg, #0b343d, #0c5b55); box-shadow: var(--shadow); }
+    .app-panel .eyebrow { color: #80e2cb; }
+    .app-panel h2 { margin: 11px 0 14px; font-size: clamp(2rem, 4.3vw, 3.2rem); letter-spacing: -.055em; }
+    .app-panel .app-description { color: rgba(255,255,255,.71); margin: 0 0 24px; }
+    .app-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin: 25px 0 29px; }
+    .app-feature { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,.88); font-size: .83rem; }
+    .check { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: #062b33; background: #7de1cb; font-size: .75rem; font-weight: 900; }
+    .app-meta { margin-top: 13px; color: rgba(255,255,255,.55); font-size: .75rem; }
+    .phone-card { width: min(285px, 100%); margin: 0 auto; padding: 13px; border: 1px solid rgba(255,255,255,.3); border-radius: 35px; background: #0a242a; box-shadow: 0 25px 55px rgba(0,0,0,.28); transform: rotate(3deg); }
+    .phone-screen { min-height: 350px; padding: 24px 17px; border-radius: 25px; background: #f6faf8; color: var(--ink); }
+    .phone-top { display: flex; justify-content: space-between; color: var(--muted); font-size: .65rem; }
+    .phone-screen h3 { margin: 25px 0 4px; font-size: 1.1rem; }
+    .phone-screen > p { color: var(--muted); font-size: .7rem; margin: 0 0 20px; }
+    .attendance-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 13px 0 18px; }
+    .attendance-cell { text-align: center; padding: 10px 4px; border-radius: 10px; background: white; box-shadow: 0 3px 11px rgba(9,43,53,.06); font-size: .62rem; }
+    .attendance-cell b { display: block; color: #098876; font-size: 1.1rem; }
+    .phone-receipt { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: white; margin-top: 9px; font-size: .68rem; font-weight: 700; }
+    .receipt-icon { width: 32px; height: 32px; display: grid; place-items: center; color: #d76156; background: #fff0ee; border-radius: 9px; }
+    .install-guide { margin-top: 44px; }
+    .install-guide h3 { color: var(--ink); font-size: 1.15rem; margin-bottom: 17px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .step { display: flex; gap: 12px; padding: 17px; border-radius: 15px; background: rgba(255,255,255,.72); }
+    .step-number { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 10px; background: var(--teal); color: white; font-weight: 800; font-size: .82rem; }
+    .step strong { font-size: .82rem; }
+    .step p { margin: 4px 0 0; color: var(--muted); font-size: .75rem; }
+    .footer { padding: 35px 0; color: rgba(255,255,255,.66); background: #071f27; font-size: .82rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    .footer strong { color: white; }
+    .footer a { color: #7de1cb; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-brand .brand-logo-wrap { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.1); }
+    .admin-section { display: none; padding: 52px 0 80px; background: #eef5f2; border-top: 1px solid var(--line); }
+    .admin-section.open { display: block; }
+    .admin-shell { padding: 28px; border-radius: 20px; background: white; box-shadow: var(--shadow); }
+    .admin-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+    .admin-heading h2 { font-size: 1.8rem; }
+    .admin-heading p { color: var(--muted); margin: 7px 0 0; font-size: .85rem; }
+    .login-card { max-width: 430px; margin: 25px auto; padding: 28px; border: 1px solid var(--line); border-radius: 17px; }
+    .login-card h3 { margin-bottom: 17px; }
+    .password-control { display: flex; }
+    .password-control input { min-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .password-toggle { padding: 0 12px; border: 1px solid #dce7e2; border-left: 0; border-radius: 0 10px 10px 0; color: var(--deep); background: #f2f7f5; cursor: pointer; font-size: .78rem; font-weight: 700; }
+    .admin-dashboard { display: none; }
+    .admin-dashboard.open { display: block; }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 21px; }
+    .tab-button { border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; background: #fff; color: var(--muted); cursor: pointer; font-size: .82rem; font-weight: 700; }
+    .tab-button.active { color: white; background: var(--deep); border-color: var(--deep); }
+    .admin-pane { display: none; padding: 22px; border: 1px solid var(--line); border-radius: 15px; }
+    .admin-pane.active { display: block; }
+    .admin-pane h3 { margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #40575c; font-size: .78rem; font-weight: 800; }
+    .field input, .field textarea, .field select { width: 100%; padding: 11px 12px; border: 1px solid #dce7e2; border-radius: 10px; outline: 0; background: #fbfdfc; color: var(--ink); }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(24,169,151,.12); }
+    .field textarea { min-height: 95px; resize: vertical; }
+    .form-actions { display: flex; align-items: center; gap: 9px; margin-top: 16px; }
+    .admin-list { display: grid; gap: 8px; margin: 20px 0 0; }
+    .admin-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px; border-radius: 11px; background: #f4f8f6; }
+    .admin-row strong { display: block; font-size: .85rem; }
+    .admin-row small { color: var(--muted); }
+    .row-actions { display: flex; gap: 6px; }
+    .small-btn { border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; background: white; cursor: pointer; font-size: .75rem; font-weight: 700; }
+    .small-btn.delete { color: #b54242; }
+    .status { min-height: 20px; color: var(--muted); font-size: .78rem; }
+    .status.error { color: #b54242; }
+    .status.success { color: #087c6e; }
+    .connection { position: fixed; z-index: 30; right: 17px; bottom: 17px; display: flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 30px; color: #385158; background: rgba(255,255,255,.95); box-shadow: 0 7px 22px rgba(9,43,53,.1); font-size: .7rem; }
+    .connection-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0a13e; }
+    .connection.live .connection-dot { background: #18a997; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: .77rem; }
+      .hero-inner { grid-template-columns: 1fr .8fr; }
+      .class-grid, .notice-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 35px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 30px, 560px); }
+      .section { padding: 68px 0; }
+      .menu-toggle { display: block; }
+      .nav { min-height: 68px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 14px 20px 20px; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 22px rgba(9,43,53,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 0; font-size: .9rem; }
+      .nav-links .btn { margin-top: 8px; }
+      .hero-inner { grid-template-columns: 1fr; min-height: auto; padding-top: 76px; padding-bottom: 48px; }
+      .hero h1 { font-size: clamp(2.8rem, 12vw, 4.2rem); }
+      .hero-visual { min-height: 320px; margin-top: 6px; }
+      .hero-stamp { left: 1%; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .quick-item { padding: 13px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .quick-item:last-child { border-bottom: 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 12px; }
+      .class-grid, .notice-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .ceo-photo-wrap { min-height: 340px; }
+      .app-panel { grid-template-columns: 1fr; gap: 35px; }
+      .phone-card { max-width: 270px; }
+      .steps { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .admin-shell { padding: 18px; }
+      .admin-heading { flex-direction: column; }
+      .admin-pane { padding: 15px; }
+    }
+    @media (max-width: 460px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .hero-actions .btn { width: 100%; }
+      .app-features { grid-template-columns: 1fr; }
+      .admin-row { align-items: flex-start; flex-direction: column; }
+      .connection { right: 10px; bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Umer Science Academy home">
+        <span class="brand-logo-wrap">
+          <img class="brand-logo academy-logo" src="./logo.png" alt="Umer Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="brand-logo-fallback" hidden aria-hidden="true">US</span>
+        </span>
+        <span class="brand-name">UMER SCIENCE ACADEMY<span>Mari Khurd</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#classes">Classes &amp; Timings</a>
+        <a href="#notifications">Notifications</a>
+        <a href="#about">CEO &amp; About</a>
+        <a href="#app">Download App</a>
+        <a class="admin-link" href="#admin" id="adminNav">Admin</a>
+        <a class="btn btn-dark" href="#app">Get the app <span aria-hidden="true">↓</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Learning today. Leading tomorrow.</div>
+          <h1>Umer Science<br><em>Academy</em></h1>
+          <p>Building confident learners with a strong foundation in science, thoughtful teaching, and a community that cares.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#classes">Explore classes <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#app">Download US Academy App <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span class="line-dot"></span><span>Rooted in <strong>Mari Khurd</strong>, focused on every student's future.</span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="science-card">
+            <div class="science-card-top"><div class="science-emblem">
+              <img class="academy-logo" src="./logo.png" alt="Umer Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+              <span class="brand-logo-fallback" hidden aria-hidden="true">US</span>
+            </div><span class="science-pill">MARI KHURD · EST. WITH PURPOSE</span></div>
+            <h3>Curiosity meets<br>possibility.</h3>
+            <p>A place to ask, explore, and grow — one lesson at a time.</p>
+            <div class="card-lines">
+              <div class="card-line"><span class="line-dot"></span>Strong foundations in science</div>
+              <div class="card-line"><span class="line-dot"></span>Support from junior to intermediate</div>
+              <div class="card-line"><span class="line-dot"></span>Learning with purpose and confidence</div>
+            </div>
+          </div>
+          <div class="hero-stamp">Umer Science Academy<span>Empowering Minds Through Science</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-strip" aria-label="Academy highlights">
+      <div class="wrap quick-grid">
+        <div class="quick-item"><div class="quick-icon">✦</div><div><strong>Classes for every stage</strong><small>From junior learning to intermediate</small></div></div>
+        <div class="quick-item"><div class="quick-icon">◷</div><div><strong>Clear, updated timings</strong><small>Check your class schedule below</small></div></div>
+        <div class="quick-item"><div class="quick-icon">⌁</div><div><strong>Stay in the know</strong><small>Live notices from the academy</small></div></div>
+      </div>
+    </section>
+
+    <section class="section classes-section" id="classes">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Plan your learning</div><h2>Classes &amp; timings</h2></div>
+          <p>Find your class, check the timing, and see the subjects and daily schedule. Timings are updated by the academy.</p>
+        </div>
+        <div class="class-grid" id="classGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section notice-section" id="notifications">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">The latest from campus</div><h2>Notification board</h2></div>
+          <p>Important academy updates, test schedules, fee reminders, and holiday notices — all in one place.</p>
+        </div>
+        <div class="notice-grid" id="noticeGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="wrap about-grid">
+        <div class="ceo-photo-wrap" id="ceoPhotoWrap">
+          <div class="ceo-placeholder" id="ceoPlaceholder" aria-label="Muhammad Umar initials">MU</div>
+          <div class="ceo-caption">Muhammad Umar<small>Chief Executive Officer</small></div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">A message from our leadership</div>
+          <h2>Learning with purpose. Growing together.</h2>
+          <p id="ceoMessage">At Umer Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.</p>
+          <div class="quote-mark">“</div>
+          <div class="ceo-sign">Muhammad Umar<span>CEO, Umer Science Academy</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section app-section" id="app">
+      <div class="wrap">
+        <div class="app-panel">
+          <div>
+            <div class="eyebrow">Your academy, in your pocket</div>
+            <h2>Meet the US Academy app.</h2>
+            <p class="app-description">Keep academy essentials close at hand. Check attendance, track fees, and keep useful records available when you need them.</p>
+            <div class="app-features">
+              <div class="app-feature"><span class="check">✓</span>Attendance: Present, Absent &amp; Leave</div>
+              <div class="app-feature"><span class="check">✓</span>Fee &amp; absent fine PDF receipts</div>
+              <div class="app-feature"><span class="check">✓</span>Offline backup and import</div>
+              <div class="app-feature"><span class="check">✓</span>Simple student record access</div>
+            </div>
+            <a class="btn" id="apkButton" href="#" target="_blank" rel="noopener" aria-label="Download US Academy APK">Download US Academy APK <span aria-hidden="true">↓</span></a>
+            <div class="app-meta" id="apkMeta">Android app · APK download</div>
+          </div>
+          <div class="phone-card" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-top"><span>US ACADEMY</span><span>9:41</span></div>
+              <h3>Welcome back!</h3><p>Your learning, at a glance.</p>
+              <strong style="font-size:.77rem">Attendance this week</strong>
+              <div class="attendance-row">
+                <div class="attendance-cell">Present<b>P</b></div><div class="attendance-cell">Absent<b style="color:#d76156">A</b></div><div class="attendance-cell">Leave<b style="color:#d89b37">L</b></div>
+              </div>
+              <strong style="font-size:.77rem">Recent receipts</strong>
+              <div class="phone-receipt"><span class="receipt-icon">PDF</span><span>Monthly fee receipt<br><small style="color:#718387">Ready to view</small></span></div>
+              <div class="phone-receipt"><span class="receipt-icon">PDF</span><span>Fine receipt<br><small style="color:#718387">Saved offline</small></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="install-guide">
+          <h3>Install the app in 3 easy steps</h3>
+          <div class="steps">
+            <div class="step"><span class="step-number">1</span><div><strong>Download the APK</strong><p>Tap the download button and save the app file to your Android device.</p></div></div>
+            <div class="step"><span class="step-number">2</span><div><strong>Allow installation</strong><p>If prompted, allow your browser to install apps from this source in Android settings.</p></div></div>
+            <div class="step"><span class="step-number">3</span><div><strong>Install &amp; open</strong><p>Open the downloaded file, complete installation, then launch US Academy.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section" id="admin">
+      <div class="wrap admin-shell">
+        <div class="admin-heading">
+          <div><div class="eyebrow">Academy management</div><h2>Admin panel</h2><p>Sign in with the configured academy admin username and password.</p></div>
+          <div class="status" id="adminStatus" role="status"></div>
+        </div>
+        <form class="login-card" id="loginForm">
+          <h3>Admin sign in</h3>
+          <div class="field"><label for="loginUsername">Username</label><input id="loginUsername" type="text" autocomplete="username" required></div>
+          <div class="field" style="margin-top:12px"><label for="loginPassword">Password</label><div class="password-control"><input id="loginPassword" type="password" autocomplete="current-password" required><button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">Show</button></div></div>
+          <div class="form-actions"><button class="btn btn-dark" type="submit">Sign in</button></div>
+        </form>
+        <div class="admin-dashboard" id="adminDashboard">
+          <div class="admin-heading">
+            <div><h3>Dashboard</h3><p id="signedInEmail"></p></div>
+            <button type="button" class="btn btn-light" id="signOutButton">Sign out</button>
+          </div>
+          <div class="admin-tabs" role="tablist">
+            <button class="tab-button active" data-tab="classesPane" type="button">Classes &amp; timings</button>
+            <button class="tab-button" data-tab="noticesPane" type="button">Notifications</button>
+            <button class="tab-button" data-tab="profilePane" type="button">CEO profile</button>
+            <button class="tab-button" data-tab="logoPane" type="button">Academy logo</button>
+            <button class="tab-button" data-tab="appPane" type="button">App download</button>
+          </div>
+          <div class="admin-pane active" id="classesPane">
+            <h3 id="classFormHeading">Add a class</h3>
+            <form id="classForm">
+              <input type="hidden" id="classId">
+              <div class="form-grid">
+                <div class="field"><label for="className">Class name</label><input id="className" required placeholder="e.g. Matric 9th"></div>
+                <div class="field"><label for="classLevel">Level / group</label><input id="classLevel" placeholder="e.g. Matric"></div>
+                <div class="field"><label for="classTiming">Class timing</label><input id="classTiming" required placeholder="e.g. 3:00 PM – 4:30 PM"></div>
+                <div class="field"><label for="classSubjects">Subjects (comma separated)</label><input id="classSubjects" placeholder="Physics, Chemistry, Mathematics"></div>
+                <div class="field full"><label for="classSchedule">Daily schedule slots (one per line: Day | Subject | Time)</label><textarea id="classSchedule" placeholder="Monday | Physics | 3:00–3:45 PM&#10;Tuesday | Chemistry | 3:00–3:45 PM"></textarea></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-dark" type="submit">Save class</button><button class="btn btn-light" type="button" id="cancelClassEdit" hidden>Cancel edit</button></div>
+            </form>
+            <div class="admin-list" id="adminClassList"></div>
+          </div>
+          <div class="admin-pane" id="noticesPane">
+            <h3 id="noticeFormHeading">Post a notification</h3>
+            <form id="noticeForm">
+              <input type="hidden" id="noticeId">
+              <div class="form-grid">
+                <div class="field"><label for="noticeTitle">Title</label><input id="noticeTitle" required></div>
+                <div class="field"><label for="noticeCategory">Category</label><select id="noticeCategory"><option>General</option><option>Test</option><option>Fee</option><option>Holiday</option><option>Important</option></select></div>
+                <div class="field"><label for="noticeDate">Date</label><input id="noticeDate" type="date"></div>
+                <div class="field"><label for="noticePinned">Priority</label><select id="noticePinned"><option value="false">Latest</option><option value="true">Pin to top</option></select></div>
+                <div class="field full"><label for="noticeMessage">Message</label><textarea id="noticeMessage" required></textarea></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-dark" type="submit">Save notification</button><button class="btn btn-light" type="button" id="cancelNoticeEdit" hidden>Cancel edit</button></div>
+            </form>
+            <div class="admin-list" id="adminNoticeList"></div>
+          </div>
+          <div class="admin-pane" id="profilePane">
+            <h3>CEO profile</h3>
+            <form id="profileForm">
+              <div class="form-grid">
+                <div class="field full"><label for="ceoPhotoUrl">Photo URL (or upload an image below)</label><input id="ceoPhotoUrl" type="url" placeholder="https://..."></div>
+                <div class="field full"><label for="ceoPhotoFile">Upload CEO photo to Firebase Storage</label><input id="ceoPhotoFile" type="file" accept="image/*"></div>
+                <div class="field full"><label for="ceoBio">CEO message / bio</label><textarea id="ceoBio"></textarea></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-dark" type="submit">Save CEO profile</button></div>
+            </form>
+          </div>
+          <div class="admin-pane" id="logoPane">
+            <h3>Academy logo</h3>
+            <p style="color:var(--muted);font-size:.85rem;margin:-7px 0 18px">Upload a square or circular image. It updates the navigation bar, hero card, footer, and browser tab icon for all visitors.</p>
+            <form id="logoForm">
+              <div class="form-grid">
+                <div class="field full"><label for="academyLogoFile">Upload a new academy logo</label><input id="academyLogoFile" type="file" accept="image/*" required></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-dark" type="submit">Upload &amp; publish logo</button><button class="btn btn-light" id="resetLogoButton" type="button">Use default logo</button></div>
+            </form>
+          </div>
+          <div class="admin-pane" id="appPane">
+            <h3>US Academy app release</h3>
+            <form id="appForm">
+              <div class="form-grid">
+                <div class="field full"><label for="apkUrl">APK download URL (direct link)</label><input id="apkUrl" type="url" placeholder="https://..."></div>
+                <div class="field full"><label for="apkFile">Or upload an APK to Firebase Storage</label><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"></div>
+                <div class="field"><label for="appVersion">Version</label><input id="appVersion" placeholder="e.g. 1.2.0"></div>
+                <div class="field"><label for="releaseNotes">Release notes</label><textarea id="releaseNotes" placeholder="What changed in this version?"></textarea></div>
+              </div>
+              <div class="form-actions"><button class="btn btn-dark" type="submit">Save app details</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-logo-wrap">
+          <img class="brand-logo academy-logo" src="./logo.png" alt="Umer Science Academy Logo" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+          <span class="brand-logo-fallback" hidden aria-hidden="true">US</span>
+        </span>
+        <div><strong>UMER SCIENCE ACADEMY</strong><br>Mari Khurd · Empowering Minds Through Science</div>
+      </div>
+      <div>© <span id="year"></span> Umer Science Academy. All rights reserved.</div>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+  <div class="connection" id="connection"><span class="connection-dot"></span><span id="connectionText">Connecting to live updates…</span></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+
+    // Replace every value with the Firebase web app configuration from Project settings.
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+    // The username is only a sign-in alias; Firebase Auth and security rules use this verified email.
+    const ADMIN_USERNAME = "admin";
+    const ADMIN_EMAIL = "admin@example.com";
+    const firebaseConfigured = Object.values(firebaseConfig).every(value => value && !value.includes("YOUR_"));
+    const fallbackClasses = [
+      { id: "junior", name: "Junior / Primary", level: "Foundation", timing: "Contact academy for timings", subjects: ["English", "Mathematics", "Science"], schedule: [] },
+      { id: "middle", name: "Middle", level: "Classes 6–8", timing: "Contact academy for timings", subjects: ["Mathematics", "General Science", "English"], schedule: [] },
+      { id: "matric-9", name: "Matric 9th", level: "Matric", timing: "Contact academy for timings", subjects: ["Physics", "Chemistry", "Mathematics"], schedule: [] },
+      { id: "matric-10", name: "Matric 10th", level: "Matric", timing: "Contact academy for timings", subjects: ["Physics", "Chemistry", "Mathematics"], schedule: [] },
+      { id: "inter-1", name: "Intermediate 1st Year", level: "Intermediate", timing: "Contact academy for timings", subjects: ["Physics", "Chemistry", "Mathematics"], schedule: [] },
+      { id: "inter-2", name: "Intermediate 2nd Year", level: "Intermediate", timing: "Contact academy for timings", subjects: ["Physics", "Chemistry", "Mathematics"], schedule: [] }
+    ];
+    const fallbackNotices = [
+      { id: "welcome", title: "Welcome to Umer Science Academy", category: "General", message: "Check this board regularly for class schedules, test updates, fee reminders, and academy holidays.", date: "", pinned: true }
+    ];
+    const defaultContent = {
+      logoUrl: "./logo.png",
+      logoContentType: "image/png",
+      ceoPhotoUrl: "",
+      ceoBio: "At Umer Science Academy, we believe every student has the ability to do remarkable things. Our aim is to make learning clear, engaging, and meaningful — and to help each learner build the confidence to reach their full potential.",
+      apkUrl: "",
+      appVersion: "",
+      releaseNotes: ""
+    };
+
+    const state = { classes: fallbackClasses, notices: fallbackNotices, adminClasses: [], adminNotices: [], content: { ...defaultContent }, db: null, storage: null, auth: null, user: null };
+    const $ = selector => document.querySelector(selector);
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const setStatus = (message, kind = "") => {
+      const el = $("#adminStatus");
+      el.textContent = message;
+      el.className = `status ${kind}`.trim();
+    };
+    const setConnection = (message, live = false) => {
+      $("#connectionText").textContent = message;
+      $("#connection").classList.toggle("live", live);
+    };
+    const formatDate = value => {
+      if (!value) return "";
+      const date = new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    };
+    const normalizeList = value => Array.isArray(value) ? value : String(value || "").split(",").map(item => item.trim()).filter(Boolean);
+
+    function renderAcademyLogo() {
+      const logoUrl = state.content.logoUrl || "./logo.png";
+      const favicon = $("#academyFavicon");
+      favicon.href = logoUrl;
+      favicon.type = state.content.logoContentType || "image/png";
+      document.querySelectorAll(".academy-logo").forEach(image => {
+        const fallback = image.nextElementSibling;
+        image.hidden = false;
+        if (fallback) fallback.hidden = true;
+        image.onerror = () => {
+          image.hidden = true;
+          if (fallback) fallback.hidden = false;
+        };
+        image.src = logoUrl;
+      });
+    }
+
+    function renderClasses() {
+      const grid = $("#classGrid");
+      if (!state.classes.length) {
+        grid.innerHTML = '<div class="empty-note">Class timings will be posted here soon.</div>';
+        return;
+      }
+      grid.innerHTML = state.classes.map((item, index) => {
+        const subjects = normalizeList(item.subjects);
+        const slots = Array.isArray(item.schedule) ? item.schedule : [];
+        return `<article class="class-card">
+          <div class="class-card-head"><div><h3>${escapeHTML(item.name)}</h3><div class="class-level">${escapeHTML(item.level || "Academy class")}</div></div><span class="class-number">${String(index + 1).padStart(2, "0")}</span></div>
+          <div class="class-time"><span>◷</span>${escapeHTML(item.timing || "Contact academy for timings")}</div>
+          <h4>Subjects</h4><p class="subject-list">${escapeHTML(subjects.join(" · ") || "To be announced")}</p>
+          ${slots.length ? `<h4 style="margin-top:16px">Daily schedule</h4><ul class="slot-list">${slots.map(slot => `<li><span>${escapeHTML(slot.day)}${slot.subject ? ` · ${escapeHTML(slot.subject)}` : ""}</span><time>${escapeHTML(slot.time)}</time></li>`).join("")}</ul>` : ""}
+        </article>`;
+      }).join("");
+    }
+
+    function renderNotices() {
+      const grid = $("#noticeGrid");
+      if (!state.notices.length) {
+        grid.innerHTML = '<div class="empty-note">There are no current notices.</div>';
+        return;
+      }
+      const sorted = [...state.notices].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || String(b.date || "").localeCompare(String(a.date || "")));
+      grid.innerHTML = sorted.map(item => `<article class="notice-card">
+        <div class="notice-top"><span class="notice-badge">${escapeHTML(item.category || "General")}</span><span class="notice-date">${item.pinned ? '<span class="pinned-label">★ Pinned&nbsp;&nbsp;</span>' : ""}${escapeHTML(formatDate(item.date))}</span></div>
+        <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.message)}</p>
+      </article>`).join("");
+    }
+
+    function renderContent() {
+      renderAcademyLogo();
+      $("#ceoMessage").textContent = state.content.ceoBio || defaultContent.ceoBio;
+      const photoUrl = state.content.ceoPhotoUrl;
+      const oldPhoto = $("#ceoPhotoWrap .ceo-photo");
+      if (oldPhoto) oldPhoto.remove();
+      $("#ceoPlaceholder").hidden = false;
+      if (photoUrl) {
+        const image = document.createElement("img");
+        image.className = "ceo-photo";
+        image.alt = "Muhammad Umar, CEO of Umer Science Academy";
+        image.src = photoUrl;
+        image.addEventListener("error", () => { image.remove(); $("#ceoPlaceholder").hidden = false; });
+        image.addEventListener("load", () => { $("#ceoPlaceholder").hidden = true; });
+        $("#ceoPhotoWrap").prepend(image);
+      }
+      const apkButton = $("#apkButton");
+      const apkUrl = state.content.apkUrl || "";
+      apkButton.href = apkUrl || "#";
+      apkButton.setAttribute("aria-disabled", String(!apkUrl));
+      apkButton.style.opacity = apkUrl ? "1" : ".65";
+      apkButton.onclick = event => { if (!apkUrl) { event.preventDefault(); setStatus("The app download link has not been published yet."); } };
+      const version = state.content.appVersion ? `Version ${escapeHTML(state.content.appVersion)}` : "Android app · APK download";
+      const release = state.content.releaseNotes ? ` · ${escapeHTML(state.content.releaseNotes)}` : "";
+      $("#apkMeta").innerHTML = `${version}${release}`;
+    }
+
+    function renderAdminLists() {
+      $("#adminClassList").innerHTML = state.adminClasses.map(item => `<div class="admin-row"><div><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.timing || "")}</small></div><div class="row-actions"><button class="small-btn" type="button" data-edit-class="${escapeHTML(item.id)}">Edit</button><button class="small-btn delete" type="button" data-delete-class="${escapeHTML(item.id)}">Delete</button></div></div>`).join("") || "<small>No classes added yet. Default classes remain visible to visitors until you add academy-specific records.</small>";
+      $("#adminNoticeList").innerHTML = state.adminNotices.map(item => `<div class="admin-row"><div><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.category || "General")} · ${escapeHTML(formatDate(item.date))}</small></div><div class="row-actions"><button class="small-btn" type="button" data-edit-notice="${escapeHTML(item.id)}">Edit</button><button class="small-btn delete" type="button" data-delete-notice="${escapeHTML(item.id)}">Delete</button></div></div>`).join("") || "<small>No notifications posted yet. The welcome notice is display-only.</small>";
+    }
+
+    function renderAll() { renderClasses(); renderNotices(); renderContent(); renderAdminLists(); }
+    function requireReady() {
+      if (!state.db || !state.user) throw new Error("Connect Firebase and sign in with the configured admin account before saving.");
+    }
+    async function saveContent(patch) {
+      requireReady();
+      const nextContent = { ...state.content, ...patch };
+      await setDoc(doc(state.db, "site", "content"), nextContent, { merge: true });
+      state.content = nextContent;
+      renderContent();
+    }
+    function parseSchedule(text) {
+      return text.split(/\r?\n/).map(line => line.split("|").map(part => part.trim())).filter(parts => parts.some(Boolean)).map(parts => ({
+        day: parts[0] || "",
+        subject: parts.length > 2 ? parts[1] : "",
+        time: parts.length > 2 ? parts.slice(2).join(" | ") : (parts[1] || "")
+      }));
+    }
+
+    function showAuth(user) {
+      state.user = user;
+      const isAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+      $("#loginForm").style.display = isAdmin ? "none" : "block";
+      $("#adminDashboard").classList.toggle("open", isAdmin);
+      $("#signedInEmail").textContent = isAdmin ? user.email : "";
+      if (user && !isAdmin) setStatus(`Signed in as ${user.email}, but this account is not the configured admin.`, "error");
+      else if (isAdmin) setStatus("Signed in. Changes sync live to visitors.", "success");
+      renderAdminLists();
+    }
+
+    function setupFirebase() {
+      if (!firebaseConfigured) {
+        setConnection("Add Firebase config to enable live sync");
+        setStatus("Firebase is not configured. Replace the firebaseConfig placeholders and set up Authentication, Firestore, and Storage.");
+        renderAll();
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        state.auth = getAuth(app);
+        state.db = getFirestore(app);
+        state.storage = getStorage(app);
+        onAuthStateChanged(state.auth, showAuth, error => setStatus(`Authentication error: ${error.message}`, "error"));
+        onSnapshot(query(collection(state.db, "classes"), orderBy("name")), snapshot => {
+          state.adminClasses = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+          const storedIds = new Set(state.adminClasses.map(item => item.id));
+          state.classes = [...fallbackClasses.filter(item => !storedIds.has(item.id)), ...state.adminClasses];
+          renderClasses(); renderAdminLists();
+        }, error => { setConnection("Live updates unavailable"); setStatus(`Could not load classes: ${error.message}`, "error"); });
+        onSnapshot(query(collection(state.db, "notices")), snapshot => {
+          state.adminNotices = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+          state.notices = snapshot.empty ? fallbackNotices : state.adminNotices;
+          renderNotices(); renderAdminLists();
+        }, error => { setConnection("Live updates unavailable"); setStatus(`Could not load notifications: ${error.message}`, "error"); });
+        onSnapshot(doc(state.db, "site", "content"), snapshot => {
+          state.content = snapshot.exists() ? { ...defaultContent, ...snapshot.data() } : { ...defaultContent };
+          renderContent();
+          if (snapshot.exists()) {
+            $("#academyLogoFile").value = "";
+            $("#ceoPhotoUrl").value = state.content.ceoPhotoUrl || "";
+            $("#ceoBio").value = state.content.ceoBio || "";
+            $("#apkUrl").value = state.content.apkUrl || "";
+            $("#appVersion").value = state.content.appVersion || "";
+            $("#releaseNotes").value = state.content.releaseNotes || "";
+          }
+        }, error => { setConnection("Live updates unavailable"); setStatus(`Could not load academy profile: ${error.message}`, "error"); });
+        setConnection("Live updates connected", true);
+      } catch (error) {
+        setConnection("Firebase setup needs attention");
+        setStatus(`Firebase initialization failed: ${error.message}`, "error");
+      }
+    }
+
+    $("#menuToggle").addEventListener("click", () => {
+      const open = $("#navLinks").classList.toggle("open");
+      $("#menuToggle").setAttribute("aria-expanded", String(open));
+    });
+    $("#navLinks").addEventListener("click", event => {
+      if (event.target.closest("a")) {
+        $("#navLinks").classList.remove("open");
+        $("#menuToggle").setAttribute("aria-expanded", "false");
+      }
+    });
+    $("#adminNav").addEventListener("click", () => $("#admin").classList.add("open"));
+    $("#togglePassword").addEventListener("click", event => {
+      const password = $("#loginPassword");
+      const showing = password.type === "password";
+      password.type = showing ? "text" : "password";
+      event.currentTarget.textContent = showing ? "Hide" : "Show";
+      event.currentTarget.setAttribute("aria-label", `${showing ? "Hide" : "Show"} password`);
+      event.currentTarget.setAttribute("aria-pressed", String(showing));
+    });
+    document.querySelectorAll(".tab-button").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll(".tab-button").forEach(item => item.classList.toggle("active", item === button));
+      document.querySelectorAll(".admin-pane").forEach(pane => pane.classList.toggle("active", pane.id === button.dataset.tab));
+    }));
+
+    $("#loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!state.auth) return setStatus("Configure Firebase before signing in.", "error");
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true; setStatus("Signing in…");
+      try {
+        const username = $("#loginUsername").value.trim().toLowerCase();
+        if (username !== ADMIN_USERNAME.toLowerCase()) {
+          setStatus("Incorrect username or password.", "error");
+          return;
+        }
+        await signInWithEmailAndPassword(state.auth, ADMIN_EMAIL, $("#loginPassword").value);
+        setStatus("Signed in.", "success");
+      } catch (error) {
+        const invalidCredentials = ["auth/invalid-credential", "auth/user-not-found", "auth/wrong-password"].includes(error.code);
+        setStatus(invalidCredentials ? "Incorrect username or password." : `Sign-in failed: ${error.message}`, "error");
+      }
+      finally { button.disabled = false; }
+    });
+    $("#signOutButton").addEventListener("click", async () => {
+      try { await signOut(state.auth); setStatus("Signed out."); }
+      catch (error) { setStatus(`Could not sign out: ${error.message}`, "error"); }
+    });
+
+    $("#classForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        requireReady();
+        const id = $("#classId").value;
+        const data = {
+          name: $("#className").value.trim(),
+          level: $("#classLevel").value.trim(),
+          timing: $("#classTiming").value.trim(),
+          subjects: $("#classSubjects").value.split(",").map(item => item.trim()).filter(Boolean),
+          schedule: parseSchedule($("#classSchedule").value),
+          updatedAt: serverTimestamp()
+        };
+        if (id) await updateDoc(doc(state.db, "classes", id), data);
+        else await addDoc(collection(state.db, "classes"), { ...data, createdAt: serverTimestamp() });
+        event.currentTarget.reset(); $("#classId").value = ""; $("#classFormHeading").textContent = "Add a class"; $("#cancelClassEdit").hidden = true;
+        setStatus("Class saved. Visitors will see the update live.", "success");
+      } catch (error) { setStatus(`Could not save class: ${error.message}`, "error"); }
+    });
+    $("#cancelClassEdit").addEventListener("click", () => { $("#classForm").reset(); $("#classId").value = ""; $("#classFormHeading").textContent = "Add a class"; $("#cancelClassEdit").hidden = true; });
+
+    $("#noticeForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      try {
+        requireReady();
+        const id = $("#noticeId").value;
+        const data = {
+          title: $("#noticeTitle").value.trim(),
+          category: $("#noticeCategory").value,
+          message: $("#noticeMessage").value.trim(),
+          date: $("#noticeDate").value || new Date().toISOString().slice(0, 10),
+          pinned: $("#noticePinned").value === "true",
+          updatedAt: serverTimestamp()
+        };
+        if (id) await updateDoc(doc(state.db, "notices", id), data);
+        else await addDoc(collection(state.db, "notices"), { ...data, createdAt: serverTimestamp() });
+        event.currentTarget.reset(); $("#noticeId").value = ""; $("#noticeFormHeading").textContent = "Post a notification"; $("#cancelNoticeEdit").hidden = true;
+        setStatus("Notification saved and published live.", "success");
+      } catch (error) { setStatus(`Could not save notification: ${error.message}`, "error"); }
+    });
+    $("#cancelNoticeEdit").addEventListener("click", () => { $("#noticeForm").reset(); $("#noticeId").value = ""; $("#noticeFormHeading").textContent = "Post a notification"; $("#cancelNoticeEdit").hidden = true; });
+
+    $("#adminClassList").addEventListener("click", async event => {
+      const editId = event.target.dataset.editClass;
+      const deleteId = event.target.dataset.deleteClass;
+      if (editId) {
+        const item = state.classes.find(entry => entry.id === editId);
+        if (!item) return;
+        $("#classId").value = item.id; $("#className").value = item.name || ""; $("#classLevel").value = item.level || "";
+        $("#classTiming").value = item.timing || ""; $("#classSubjects").value = normalizeList(item.subjects).join(", ");
+        $("#classSchedule").value = (item.schedule || []).map(slot => `${slot.day} | ${slot.subject || ""} | ${slot.time || ""}`).join("\n");
+        $("#classFormHeading").textContent = "Edit class"; $("#cancelClassEdit").hidden = false;
+        $("#classForm").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (deleteId && confirm("Delete this class and its timetable?")) {
+        try { requireReady(); await deleteDoc(doc(state.db, "classes", deleteId)); setStatus("Class deleted.", "success"); }
+        catch (error) { setStatus(`Could not delete class: ${error.message}`, "error"); }
+      }
+    });
+    $("#adminNoticeList").addEventListener("click", async event => {
+      const editId = event.target.dataset.editNotice;
+      const deleteId = event.target.dataset.deleteNotice;
+      if (editId) {
+        const item = state.notices.find(entry => entry.id === editId);
+        if (!item) return;
+        $("#noticeId").value = item.id; $("#noticeTitle").value = item.title || ""; $("#noticeCategory").value = item.category || "General";
+        $("#noticeDate").value = item.date || ""; $("#noticePinned").value = String(Boolean(item.pinned)); $("#noticeMessage").value = item.message || "";
+        $("#noticeFormHeading").textContent = "Edit notification"; $("#cancelNoticeEdit").hidden = false;
+        $("#noticeForm").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (deleteId && confirm("Delete this notification?")) {
+        try { requireReady(); await deleteDoc(doc(state.db, "notices", deleteId)); setStatus("Notification deleted.", "success"); }
+        catch (error) { setStatus(`Could not delete notification: ${error.message}`, "error"); }
+      }
+    });
+
+    async function uploadFile(file, path) {
+      requireReady();
+      const objectRef = ref(state.storage, path);
+      const contentType = path.startsWith("academy/app/") ? "application/vnd.android.package-archive" : (file.type || "application/octet-stream");
+      await uploadBytes(objectRef, file, { contentType });
+      return getDownloadURL(objectRef);
+    }
+    $("#logoForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      const file = $("#academyLogoFile").files[0];
+      if (!file) return setStatus("Choose an image file to upload.", "error");
+      if (!file.type.startsWith("image/")) return setStatus("The academy logo must be an image file.", "error");
+      button.disabled = true;
+      try {
+        const logoUrl = await uploadFile(file, `academy/logo/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
+        await saveContent({ logoUrl, logoContentType: file.type || "image/png" });
+        $("#academyLogoFile").value = "";
+        setStatus("Academy logo updated across the website and favicon.", "success");
+      } catch (error) { setStatus(`Could not update academy logo: ${error.message}`, "error"); }
+      finally { button.disabled = false; }
+    });
+    $("#resetLogoButton").addEventListener("click", async () => {
+      try {
+        await saveContent({ logoUrl: "./logo.png", logoContentType: "image/png" });
+        $("#academyLogoFile").value = "";
+        setStatus("Default academy logo restored.", "success");
+      } catch (error) { setStatus(`Could not restore the default logo: ${error.message}`, "error"); }
+    });
+    $("#profileForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        let photoUrl = $("#ceoPhotoUrl").value.trim();
+        const file = $("#ceoPhotoFile").files[0];
+        if (file) photoUrl = await uploadFile(file, `academy/ceo/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
+        await saveContent({ ceoPhotoUrl: photoUrl, ceoBio: $("#ceoBio").value.trim() || defaultContent.ceoBio });
+        $("#ceoPhotoUrl").value = photoUrl; $("#ceoPhotoFile").value = "";
+        setStatus("CEO profile updated and published live.", "success");
+      } catch (error) { setStatus(`Could not update CEO profile: ${error.message}`, "error"); }
+      finally { button.disabled = false; }
+    });
+    $("#appForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector('button[type="submit"]');
+      button.disabled = true;
+      try {
+        let apkUrl = $("#apkUrl").value.trim();
+        const file = $("#apkFile").files[0];
+        if (file) {
+          if (!file.name.toLowerCase().endsWith(".apk")) throw new Error("Choose a file with the .apk extension.");
+          apkUrl = await uploadFile(file, `academy/app/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
+        }
+        await saveContent({ apkUrl, appVersion: $("#appVersion").value.trim(), releaseNotes: $("#releaseNotes").value.trim() });
+        $("#apkUrl").value = apkUrl; $("#apkFile").value = "";
+        setStatus("App download details updated and published live.", "success");
+      } catch (error) { setStatus(`Could not update app details: ${error.message}`, "error"); }
+      finally { button.disabled = false; }
+    });
+
+    $("#year").textContent = new Date().getFullYear();
+    renderAll();
+    setupFirebase();
+  </script>
+</body>
+</html>

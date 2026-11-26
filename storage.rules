@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAcademyAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "admin@example.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    match /academy/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAcademyAdmin()
+        && (request.resource == null || request.resource.size < 100 * 1024 * 1024);
+    }
+  }
+}
