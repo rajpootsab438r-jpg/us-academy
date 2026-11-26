@@ -10,7 +10,7 @@ This is a static Firebase Hosting site. The visitor website uses Firebase Web SD
    - The email check in `firestore.rules`
    - The email check in `storage.rules`
 
-   Set `ADMIN_USERNAME` in `public/index.html` and `public/admin.html` to the username administrators will enter at sign-in (defaults to `admin`). That username maps to `ADMIN_EMAIL`; Firebase still verifies the actual account password, and Firestore/Storage rules continue to authorize only the matching verified email. Do not put an admin password or other credential in the website.
+   The sign-in username is `Admin` (case-insensitive; surrounding spaces are trimmed) in both admin forms. It maps to `ADMIN_EMAIL`; Firebase verifies the password configured on that Firebase Authentication account, and Firestore/Storage rules authorize only the matching verified email. Set or change the account password in Firebase Authentication, not in website source code.
 
    The rules intentionally require this exact, verified account rather than granting write access to every signed-in user. Do not remove that restriction or publish a service-account credential in this website.
 3. Deploy the site and rules from this folder:

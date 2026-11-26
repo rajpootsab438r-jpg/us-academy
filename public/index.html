@@ -406,7 +406,7 @@
         <div class="admin-dashboard" id="adminDashboard">
           <div class="admin-heading">
             <div><h3>Dashboard</h3><p id="signedInEmail"></p></div>
-            <button type="button" class="btn btn-light" id="signOutButton">Sign out</button>
+            <button type="button" class="btn btn-light" id="signOutButton">Logout</button>
           </div>
           <div class="admin-tabs" role="tablist">
             <button class="tab-button active" data-tab="classesPane" type="button">Classes &amp; timings</button>
@@ -502,7 +502,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
@@ -516,7 +516,7 @@
       measurementId: "G-223QC79HMY"
     };
     // The username is only a sign-in alias; Firebase Auth and security rules use this verified email.
-    const ADMIN_USERNAME = "admin";
+    const ADMIN_USERNAME = "Admin";
     const ADMIN_EMAIL = "admin@example.com";
     const firebaseConfigured = Object.values(firebaseConfig).every(value => value && !value.includes("YOUR_"));
     const fallbackClasses = [
@@ -760,15 +760,16 @@
       const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true; setStatus("Signing in…");
       try {
-        const username = $("#loginUsername").value.trim().toLowerCase();
-        if (username !== ADMIN_USERNAME.toLowerCase()) {
+        const username = $("#loginUsername").value.trim();
+        if (username.toLowerCase() !== ADMIN_USERNAME.toLowerCase()) {
           setStatus("Incorrect username or password.", "error");
           return;
         }
+        await setPersistence(state.auth, browserLocalPersistence);
         await signInWithEmailAndPassword(state.auth, ADMIN_EMAIL, $("#loginPassword").value);
         setStatus("Signed in.", "success");
       } catch (error) {
-        const invalidCredentials = ["auth/invalid-credential", "auth/user-not-found", "auth/wrong-password"].includes(error.code);
+        const invalidCredentials = ["auth/invalid-credential", "auth/invalid-login-credentials", "auth/user-not-found", "auth/wrong-password"].includes(error.code);
         setStatus(invalidCredentials ? "Incorrect username or password." : `Sign-in failed: ${error.message}`, "error");
       }
       finally { button.disabled = false; }
