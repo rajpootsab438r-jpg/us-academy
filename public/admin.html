@@ -77,11 +77,27 @@
     .field textarea { min-height: 100px; resize: vertical; }
     .field small, .hint { color: var(--muted); font-size: .75rem; }
     .photo-editor { display: flex; align-items: center; gap: 18px; }
-    .photo-frame { width: 148px; height: 174px; flex: 0 0 148px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, #e2f5ee, #c2e9dc); }
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; background: #eaf5f1; }
-    .photo-placeholder { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 2.4rem Manrope, sans-serif; }
+    .photo-frame { width: 148px; height: 148px; flex: 0 0 148px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 50%; background: linear-gradient(145deg, #e2f5ee, #c2e9dc); }
+    .photo-frame img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center; background: #eaf5f1; }
+    .photo-placeholder { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 2.4rem Manrope, sans-serif; }
     .photo-placeholder[hidden] { display: none; }
     .photo-tools { display: grid; gap: 9px; min-width: 0; }
+    .crop-overlay { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(5, 25, 30, .72); }
+    .crop-dialog { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: clamp(18px, 4vw, 28px); border: 1px solid rgba(255,255,255,.55); border-radius: 20px; background: #fff; box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+    .crop-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .crop-header h2 { font-size: 1.25rem; }
+    .crop-close { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 10px; color: var(--deep); background: #f7faf8; font-size: 1.35rem; }
+    .crop-help { margin: 8px 0 0; color: var(--muted); font-size: .84rem; }
+    .crop-viewport { position: relative; width: min(78vw, 340px); aspect-ratio: 1; margin: 18px auto; overflow: hidden; border: 3px solid #fff; border-radius: 50%; background: #102b32; box-shadow: 0 0 0 1px var(--line), 0 9px 24px rgba(9,43,53,.16); cursor: grab; touch-action: none; }
+    .crop-viewport.dragging { cursor: grabbing; }
+    .crop-viewport::after { position: absolute; inset: 0; border: 1px solid rgba(255,255,255,.75); border-radius: inherit; content: ""; pointer-events: none; }
+    .crop-viewport img { position: absolute; top: 50%; left: 50%; max-width: none; user-select: none; pointer-events: none; }
+    .crop-controls { display: flex; align-items: center; gap: 12px; }
+    .crop-controls label { flex: 0 0 auto; color: #40575c; font-size: .8rem; font-weight: 800; }
+    .crop-controls input { flex: 1; min-width: 80px; accent-color: var(--teal); }
+    .crop-controls output { min-width: 44px; color: var(--muted); font-size: .8rem; text-align: right; }
+    .crop-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+    .crop-actions > div { display: flex; gap: 8px; }
     .password-row { display: flex; min-width: 0; }
     .password-row input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
     .password-toggle { padding: 0 13px; border: 1px solid #d5e1dc; border-left: 0; border-radius: 0 10px 10px 0; color: var(--deep); background: #eef5f2; font-size: .78rem; font-weight: 800; }
@@ -126,7 +142,7 @@
       .record-actions { width: 100%; }
       .mini-button { flex: 1; }
       .photo-editor { align-items: flex-start; flex-direction: column; }
-      .photo-frame { width: 132px; height: 158px; flex-basis: 158px; }
+      .photo-frame { width: 132px; height: 132px; flex-basis: 132px; }
       .footer-inner { flex-direction: column; }
     }
     @media (max-width: 440px) {
@@ -135,6 +151,9 @@
       .brand-name { font-size: .75rem; }
       .brand-logo { width: 40px; height: 40px; flex-basis: 40px; }
       .connection { font-size: .72rem; }
+      .crop-header h2 { font-size: 1.05rem; }
+      .crop-actions { flex-direction: column; }
+      .crop-actions > div { justify-content: flex-end; }
     }
   </style>
 </head>
@@ -248,7 +267,7 @@
                   <div class="photo-placeholder" id="ceoPhotoPlaceholder" aria-label="CEO initials">MU</div>
                 </div>
                 <div class="photo-tools">
-                  <div class="field"><label for="ceoPhotoFile">Upload a personal photo</label><input id="ceoPhotoFile" type="file" accept="image/*"><small class="file-hint">Images are resized and compressed to a Firestore-friendly Data URL (maximum 450 KB).</small></div>
+                  <div class="field"><label for="ceoPhotoFile">Upload a personal photo</label><input id="ceoPhotoFile" type="file" accept="image/*"><small class="file-hint">Crop and reposition the photo before applying it. The saved JPEG is compressed below 300 KB for Firestore.</small></div>
                   <button class="button button-light" id="removeCeoPhoto" type="button">Remove CEO Photo</button>
                 </div>
               </div>
@@ -282,6 +301,31 @@
       </section>
     </section>
   </main>
+
+  <div class="crop-overlay" id="cropModal" hidden>
+    <section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="cropTitle" aria-describedby="cropHelp">
+      <div class="crop-header">
+        <h2 id="cropTitle">Crop &amp; Edit CEO Photo</h2>
+        <button class="crop-close" id="cropClose" type="button" aria-label="Close crop editor">×</button>
+      </div>
+      <p class="crop-help" id="cropHelp">Drag the image to reposition it. The circular guide shows the published crop.</p>
+      <div class="crop-viewport" id="cropViewport" role="img" aria-label="Draggable circular crop preview">
+        <img id="cropImage" alt="">
+      </div>
+      <div class="crop-controls">
+        <label for="cropZoom">Zoom</label>
+        <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1">
+        <output id="cropZoomValue" for="cropZoom">100%</output>
+      </div>
+      <div class="crop-actions">
+        <button class="button button-light" id="cropReset" type="button">Reset</button>
+        <div>
+          <button class="button button-light" id="cropCancel" type="button">Cancel</button>
+          <button class="button button-dark" id="cropApply" type="button">Apply Crop</button>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <footer class="footer"><div class="wrap footer-inner"><span><strong>UMAR SCIENCE ACADEMY</strong> · Mari Khurd</span><span>© <span id="year"></span> Umar Science Academy</span></div></footer>
 
@@ -319,7 +363,12 @@
       content: { ...defaultContent },
       stopListeners: [],
       pendingCeoPhotoDataUrl: "",
-      removeCeoPhotoRequested: false
+      removeCeoPhotoRequested: false,
+      cropImage: null,
+      releaseCropImage: null,
+      cropPanX: 0,
+      cropPanY: 0,
+      cropDrag: null
     };
     const $ = selector => document.querySelector(selector);
     const normalizeAcademySpelling = value => String(value ?? "").replace(/\b\u0055mer\b/gi, "Umar");
@@ -429,35 +478,84 @@
       });
     }
 
-    async function compressCeoPhoto(file) {
+    function updateCropPreview() {
+      const image = state.cropImage;
+      if (!image) return;
+      const viewport = $("#cropViewport");
+      const size = viewport.clientWidth;
+      if (!size) return;
+      const zoom = Number($("#cropZoom").value);
+      const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight) * zoom;
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      const maxPanX = Math.max(0, (width - size) / 2);
+      const maxPanY = Math.max(0, (height - size) / 2);
+      state.cropPanX = Math.max(-maxPanX, Math.min(maxPanX, state.cropPanX));
+      state.cropPanY = Math.max(-maxPanY, Math.min(maxPanY, state.cropPanY));
+      const preview = $("#cropImage");
+      preview.style.width = `${width}px`;
+      preview.style.height = `${height}px`;
+      preview.style.left = `calc(50% + ${state.cropPanX}px)`;
+      preview.style.top = `calc(50% + ${state.cropPanY}px)`;
+      $("#cropZoomValue").value = `${Math.round(zoom * 100)}%`;
+      $("#cropZoomValue").textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    async function openCropEditor(file) {
       if (!file.type.startsWith("image/")) throw new Error("Choose a valid image file.");
       const decoded = await loadLocalImage(file);
-      try {
-        if (!decoded.width || !decoded.height) throw new Error("The selected image has invalid dimensions.");
-        const maxDataUrlLength = 450 * 1024;
-        let scale = Math.min(1, 1000 / Math.max(decoded.width, decoded.height));
-        const qualities = [0.82, 0.7, 0.58, 0.48];
-        for (let resize = 0; resize < 12; resize += 1) {
-          const width = Math.max(1, Math.round(decoded.width * scale));
-          const height = Math.max(1, Math.round(decoded.height * scale));
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const context = canvas.getContext("2d");
-          if (!context) throw new Error("Could not prepare the image for compression.");
-          context.fillStyle = "#ffffff";
-          context.fillRect(0, 0, width, height);
-          context.drawImage(decoded.image, 0, 0, width, height);
-          for (const quality of qualities) {
-            const dataUrl = canvas.toDataURL("image/jpeg", quality);
-            if (dataUrl.length <= maxDataUrlLength) return dataUrl;
-          }
-          scale *= 0.78;
-        }
-        throw new Error("Could not compress this image below 450 KB. Choose a smaller image.");
-      } finally {
+      if (!decoded.width || !decoded.height) {
         decoded.release();
+        throw new Error("The selected image has invalid dimensions.");
       }
+      if (state.releaseCropImage) state.releaseCropImage();
+      state.cropImage = decoded.image;
+      state.releaseCropImage = decoded.release;
+      state.cropPanX = 0;
+      state.cropPanY = 0;
+      $("#cropZoom").value = "1";
+      $("#cropImage").src = decoded.image.src;
+      $("#cropModal").hidden = false;
+      document.body.style.overflow = "hidden";
+      updateCropPreview();
+      $("#cropClose").focus();
+    }
+
+    function closeCropEditor() {
+      $("#cropModal").hidden = true;
+      document.body.style.overflow = "";
+      $("#cropImage").removeAttribute("src");
+      state.cropImage = null;
+      state.cropDrag = null;
+      if (state.releaseCropImage) state.releaseCropImage();
+      state.releaseCropImage = null;
+      $("#ceoPhotoFile").focus();
+    }
+
+    function renderCroppedCeoPhoto() {
+      const image = state.cropImage;
+      const viewportSize = $("#cropViewport").clientWidth;
+      if (!image || !viewportSize) throw new Error("The crop editor is not ready.");
+      const scale = Math.max(viewportSize / image.naturalWidth, viewportSize / image.naturalHeight) * Number($("#cropZoom").value);
+      const sourceSize = viewportSize / scale;
+      const centerX = image.naturalWidth / 2 - state.cropPanX / scale;
+      const centerY = image.naturalHeight / 2 - state.cropPanY / scale;
+      const sourceX = Math.max(0, Math.min(image.naturalWidth - sourceSize, centerX - sourceSize / 2));
+      const sourceY = Math.max(0, Math.min(image.naturalHeight - sourceSize, centerY - sourceSize / 2));
+      const qualities = [0.84, 0.74, 0.64, 0.54, 0.44];
+      for (const size of [400, 320, 256]) {
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("Could not prepare the cropped image.");
+        context.drawImage(image, sourceX, sourceY, sourceSize, sourceSize, 0, 0, size, size);
+        for (const quality of qualities) {
+          const dataUrl = canvas.toDataURL("image/jpeg", quality);
+          if (dataUrl.length <= 300 * 1024) return dataUrl;
+        }
+      }
+      throw new Error("Could not compress the cropped image below 300 KB. Choose another image.");
     }
 
     function renderAll() {
@@ -569,18 +667,75 @@
       const input = event.currentTarget;
       const file = input.files[0];
       if (!file) return;
-      setStatus("Compressing CEO photo…");
+      input.value = "";
+      setStatus("Opening the CEO photo crop editor…");
       try {
-        state.pendingCeoPhotoDataUrl = await compressCeoPhoto(file);
+        await openCropEditor(file);
+      } catch (error) {
+        setStatus(`Could not open the crop editor: ${error.message}`, "error");
+      }
+    });
+    $("#cropZoom").addEventListener("input", updateCropPreview);
+    $("#cropReset").addEventListener("click", () => {
+      state.cropPanX = 0;
+      state.cropPanY = 0;
+      $("#cropZoom").value = "1";
+      updateCropPreview();
+    });
+    $("#cropViewport").addEventListener("pointerdown", event => {
+      if (!state.cropImage || event.button !== 0) return;
+      event.preventDefault();
+      const viewport = event.currentTarget;
+      state.cropDrag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        panX: state.cropPanX,
+        panY: state.cropPanY
+      };
+      viewport.classList.add("dragging");
+      viewport.setPointerCapture(event.pointerId);
+    });
+    $("#cropViewport").addEventListener("pointermove", event => {
+      const drag = state.cropDrag;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      state.cropPanX = drag.panX + event.clientX - drag.startX;
+      state.cropPanY = drag.panY + event.clientY - drag.startY;
+      updateCropPreview();
+    });
+    const stopCropDrag = event => {
+      if (!state.cropDrag || state.cropDrag.pointerId !== event.pointerId) return;
+      state.cropDrag = null;
+      $("#cropViewport").classList.remove("dragging");
+    };
+    $("#cropViewport").addEventListener("pointerup", stopCropDrag);
+    $("#cropViewport").addEventListener("pointercancel", stopCropDrag);
+    $("#cropViewport").addEventListener("lostpointercapture", stopCropDrag);
+    $("#cropApply").addEventListener("click", () => {
+      const button = $("#cropApply");
+      button.disabled = true;
+      try {
+        state.pendingCeoPhotoDataUrl = renderCroppedCeoPhoto();
         state.removeCeoPhotoRequested = false;
         $("#ceoPhotoUrl").value = "";
         renderCeoPhotoPreview();
-        setStatus("Photo compressed. Save the profile to publish it.", "success");
+        closeCropEditor();
+        setStatus("Crop applied. Save the CEO profile to publish it.", "success");
       } catch (error) {
-        input.value = "";
-        setStatus(`Could not prepare CEO photo: ${error.message}`, "error");
+        setStatus(`Could not apply the crop: ${error.message}`, "error");
+      } finally {
+        button.disabled = false;
       }
     });
+    $("#cropClose").addEventListener("click", closeCropEditor);
+    $("#cropCancel").addEventListener("click", closeCropEditor);
+    $("#cropModal").addEventListener("click", event => {
+      if (event.target === event.currentTarget) closeCropEditor();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !$("#cropModal").hidden) closeCropEditor();
+    });
+    window.addEventListener("resize", updateCropPreview);
     $("#removeCeoPhoto").addEventListener("click", () => {
       state.pendingCeoPhotoDataUrl = "";
       state.removeCeoPhotoRequested = true;

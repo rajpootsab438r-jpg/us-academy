@@ -122,11 +122,12 @@
     .pinned-label { color: var(--gold); font-size: .72rem; font-weight: 800; }
     .about-section { background: #fff; }
     .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 64px; align-items: center; }
-    .ceo-photo-wrap { position: relative; min-height: 0; border: 1px solid rgba(8,93,81,.12); border-radius: 22px; background: #fff; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
-    .ceo-photo { position: relative; z-index: 1; display: block; flex: none; width: 100%; height: clamp(340px, 42vw, 460px); object-fit: cover; object-position: top center; background: #eaf5f1; }
-    .ceo-placeholder { position: relative; z-index: 1; flex: none; width: 100%; height: clamp(340px, 42vw, 460px); display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 4rem Manrope; }
+    .ceo-photo-wrap { position: relative; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .ceo-photo { position: relative; z-index: 1; display: block; flex: none; width: min(100%, 360px); aspect-ratio: 1; border: 5px solid #fff; border-radius: 50%; object-fit: cover; object-position: center; background: #eaf5f1; box-shadow: var(--shadow); }
+    .ceo-photo[hidden] { display: none; }
+    .ceo-placeholder { position: relative; z-index: 1; flex: none; width: min(100%, 360px); aspect-ratio: 1; display: grid; place-items: center; border: 5px solid #fff; border-radius: 50%; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 4rem Manrope; box-shadow: var(--shadow); }
     .ceo-placeholder[hidden] { display: none; }
-    .ceo-caption { position: relative; z-index: 2; flex: none; min-width: 0; padding: 16px 20px 17px; border-top: 1px solid #e8efec; background: #fff; font-size: 1.02rem; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+    .ceo-caption { flex: none; min-width: 0; font-size: 1.02rem; font-weight: 800; line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
     .ceo-caption small { display: block; margin-top: 4px; color: var(--muted); font-weight: 600; font-size: .78rem; line-height: 1.4; }
     .about-copy h2 { margin: 10px 0 18px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; }
     .about-copy > p { color: var(--muted); font-size: 1rem; white-space: pre-line; }
@@ -244,7 +245,7 @@
       .section-head p { margin-top: 12px; }
       .class-grid, .notice-grid { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: 30px; }
-      .ceo-photo, .ceo-placeholder { height: clamp(320px, 82vw, 400px); }
+      .ceo-photo, .ceo-placeholder { width: min(100%, 360px); }
       .app-panel { grid-template-columns: 1fr; gap: 35px; }
       .phone-card { max-width: 270px; }
       .contact-panel { grid-template-columns: 1fr; }
@@ -653,17 +654,22 @@
       const photoUrl = state.content.ceoPhotoUrl || state.content.ceoPhotoDataUrl || "";
       const oldPhoto = $("#ceoPhotoWrap .ceo-photo");
       if (oldPhoto) oldPhoto.remove();
-      $("#ceoPlaceholder").hidden = Boolean(photoUrl);
+      $("#ceoPlaceholder").hidden = false;
       if (photoUrl) {
         const image = document.createElement("img");
         image.className = "ceo-photo";
+        image.hidden = true;
         image.alt = `${ceoName}, ${ceoDesignation} at Umar Science Academy`;
         image.addEventListener("error", () => {
           if (!image.isConnected) return;
           image.remove();
           $("#ceoPlaceholder").hidden = false;
         });
-        image.addEventListener("load", () => { if (image.isConnected) $("#ceoPlaceholder").hidden = true; });
+        image.addEventListener("load", () => {
+          if (!image.isConnected) return;
+          image.hidden = false;
+          $("#ceoPlaceholder").hidden = true;
+        });
         $("#ceoPhotoWrap").prepend(image);
         image.src = photoUrl;
       }
