@@ -78,8 +78,9 @@
     .field small, .hint { color: var(--muted); font-size: .75rem; }
     .photo-editor { display: flex; align-items: center; gap: 18px; }
     .photo-frame { width: 148px; height: 174px; flex: 0 0 148px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(145deg, #e2f5ee, #c2e9dc); }
-    .photo-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; background: #fff; }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top center; background: #eaf5f1; }
     .photo-placeholder { display: grid; place-items: center; width: 100%; height: 100%; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 2.4rem Manrope, sans-serif; }
+    .photo-placeholder[hidden] { display: none; }
     .photo-tools { display: grid; gap: 9px; min-width: 0; }
     .password-row { display: flex; min-width: 0; }
     .password-row input { border-top-right-radius: 0; border-bottom-right-radius: 0; }

@@ -122,12 +122,12 @@
     .pinned-label { color: var(--gold); font-size: .72rem; font-weight: 800; }
     .about-section { background: #fff; }
     .about-grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: 64px; align-items: center; }
-    .ceo-photo-wrap { position: relative; min-height: 390px; border-radius: 28px; background: linear-gradient(140deg, #dff6ee, #a4ded1); overflow: hidden; display: grid; place-items: center; }
-    .ceo-photo-wrap::before { content: ""; position: absolute; width: 290px; height: 290px; border: 1px solid rgba(8,93,81,.16); border-radius: 50%; box-shadow: 0 0 0 34px rgba(8,93,81,.04), 0 0 0 68px rgba(8,93,81,.035); }
-    .ceo-photo { position: relative; z-index: 1; width: 72%; height: 76%; object-fit: contain; object-position: center; border-radius: 22px; background: #fff; box-shadow: 0 18px 50px rgba(9,43,53,.16); }
-    .ceo-placeholder { position: relative; z-index: 1; width: 68%; height: 76%; display: grid; place-items: center; border-radius: 150px 150px 22px 22px; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 4rem Manrope; }
-    .ceo-caption { position: absolute; z-index: 2; bottom: 18px; left: 18px; padding: 12px 16px; border-radius: 13px; background: #fff; box-shadow: var(--shadow); font-weight: 800; }
-    .ceo-caption small { display: block; color: var(--muted); font-weight: 600; font-size: .74rem; }
+    .ceo-photo-wrap { position: relative; min-height: 0; border: 1px solid rgba(8,93,81,.12); border-radius: 22px; background: #fff; overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .ceo-photo { position: relative; z-index: 1; display: block; flex: none; width: 100%; height: clamp(340px, 42vw, 460px); object-fit: cover; object-position: top center; background: #eaf5f1; }
+    .ceo-placeholder { position: relative; z-index: 1; flex: none; width: 100%; height: clamp(340px, 42vw, 460px); display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #168e80, #0b4d51); font: 800 4rem Manrope; }
+    .ceo-placeholder[hidden] { display: none; }
+    .ceo-caption { position: relative; z-index: 2; flex: none; min-width: 0; padding: 16px 20px 17px; border-top: 1px solid #e8efec; background: #fff; font-size: 1.02rem; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+    .ceo-caption small { display: block; margin-top: 4px; color: var(--muted); font-weight: 600; font-size: .78rem; line-height: 1.4; }
     .about-copy h2 { margin: 10px 0 18px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.055em; }
     .about-copy > p { color: var(--muted); font-size: 1rem; white-space: pre-line; }
     .quote-mark { color: var(--teal); font: 800 4rem/1 Manrope; margin-top: 22px; }
@@ -232,7 +232,7 @@
       .section-head p { margin-top: 12px; }
       .class-grid, .notice-grid { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; gap: 30px; }
-      .ceo-photo-wrap { min-height: 340px; }
+      .ceo-photo, .ceo-placeholder { height: clamp(320px, 82vw, 400px); }
       .app-panel { grid-template-columns: 1fr; gap: 35px; }
       .phone-card { max-width: 270px; }
       .steps { grid-template-columns: 1fr; }
@@ -622,12 +622,11 @@
       const photoUrl = state.content.ceoPhotoUrl || state.content.ceoPhotoDataUrl || "";
       const oldPhoto = $("#ceoPhotoWrap .ceo-photo");
       if (oldPhoto) oldPhoto.remove();
-      $("#ceoPlaceholder").hidden = false;
+      $("#ceoPlaceholder").hidden = Boolean(photoUrl);
       if (photoUrl) {
         const image = document.createElement("img");
         image.className = "ceo-photo";
         image.alt = `${ceoName}, ${ceoDesignation} at Umar Science Academy`;
-        image.src = photoUrl;
         image.addEventListener("error", () => {
           if (!image.isConnected) return;
           image.remove();
@@ -635,6 +634,7 @@
         });
         image.addEventListener("load", () => { if (image.isConnected) $("#ceoPlaceholder").hidden = true; });
         $("#ceoPhotoWrap").prepend(image);
+        image.src = photoUrl;
       }
       const apkButton = $("#apkButton");
       const apkUrl = state.content.apkUrl || "";
