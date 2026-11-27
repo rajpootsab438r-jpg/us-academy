@@ -262,10 +262,10 @@
 
       <section class="panel" id="logoPanel" role="tabpanel" aria-labelledby="logoTab">
         <h3>Academy logo</h3>
-        <p class="section-note">The published logo is used in the main website navigation, hero, footer, and browser tab.</p>
+        <p class="section-note">Set an image URL to update the logo in the main website navigation, hero, footer, and browser tab.</p>
         <form id="logoForm">
-          <div class="grid"><div class="field full"><label for="academyLogoFile">Upload a new academy logo</label><input id="academyLogoFile" type="file" accept="image/*" required><small class="file-hint">Choose an image under 100 MB. The default logo is ./logo.png.</small></div></div>
-          <div class="form-actions"><button class="button button-dark" type="submit">Upload &amp; publish</button><button class="button button-light" id="resetLogoButton" type="button">Restore default logo</button></div>
+          <div class="grid"><div class="field full"><label for="academyLogoUrl">Academy logo image URL</label><input id="academyLogoUrl" type="url" placeholder="https://…"><small class="file-hint">The default logo is ./logo.png.</small></div></div>
+          <div class="form-actions"><button class="button button-dark" type="submit">Save logo URL</button><button class="button button-light" id="resetLogoButton" type="button">Restore default logo</button></div>
         </form>
       </section>
 
@@ -274,7 +274,6 @@
         <form id="appForm">
           <div class="grid">
             <div class="field full"><label for="apkUrl">APK download URL (direct link)</label><input id="apkUrl" type="url" placeholder="https://…"></div>
-            <div class="field full"><label for="apkFile">Or upload an APK</label><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"><small class="file-hint">APK files under 100 MB are supported.</small></div>
             <div class="field"><label for="appVersion">Version</label><input id="appVersion" placeholder="e.g. 1.2.0"></div>
             <div class="field"><label for="releaseNotes">Release notes</label><textarea id="releaseNotes" placeholder="What changed in this version?"></textarea></div>
           </div>
@@ -290,7 +289,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyChXF_-h_6BmuGz_4cLtkY44Qw_n0RRJzw",
@@ -301,7 +299,6 @@
       appId: "1:926113448964:web:91877474cd2cf9fa59a151",
       measurementId: "G-223QC79HMY"
     };
-    const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
     const defaultContent = {
       logoUrl: "./logo.png",
       logoContentType: "image/png",
@@ -316,7 +313,6 @@
     const state = {
       auth: null,
       db: null,
-      storage: null,
       user: null,
       classes: [],
       notices: [],
@@ -371,6 +367,7 @@
     }
 
     function loadContentForm() {
+      $("#academyLogoUrl").value = state.content.logoUrl === "./logo.png" ? "" : (state.content.logoUrl || "");
       $("#ceoName").value = normalizeAcademySpelling(state.content.ceoName || defaultContent.ceoName);
       $("#ceoDesignation").value = normalizeAcademySpelling(state.content.ceoDesignation || defaultContent.ceoDesignation);
       const savedPhoto = state.content.ceoPhotoUrl || "";
@@ -485,21 +482,6 @@
       loadContentForm();
     }
 
-    async function uploadFile(file, path) {
-      requireAdmin();
-      if (file.size >= MAX_UPLOAD_BYTES) throw new Error("Choose a file smaller than 100 MB.");
-      const objectRef = ref(state.storage, path);
-      const contentType = path.startsWith("academy/app/")
-        ? "application/vnd.android.package-archive"
-        : (file.type || "application/octet-stream");
-      await uploadBytes(objectRef, file, { contentType });
-      return getDownloadURL(objectRef);
-    }
-
-    function storageFileName(file) {
-      return `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
-    }
-
     function setLoggedIn(user) {
       state.user = user;
       $("#loginView").hidden = Boolean(user);
@@ -549,7 +531,6 @@
         const app = initializeApp(firebaseConfig);
         state.auth = getAuth(app);
         state.db = getFirestore(app);
-        state.storage = getStorage(app);
         onAuthStateChanged(state.auth, handleAuthState, error => {
           setConnection("Authentication unavailable");
           setStatus(`Authentication error: ${error.message}`, "error");
@@ -794,14 +775,10 @@
     $("#logoForm").addEventListener("submit", async event => {
       event.preventDefault();
       const button = event.currentTarget.querySelector('button[type="submit"]');
-      const file = $("#academyLogoFile").files[0];
-      if (!file) return setStatus("Choose an image file to upload.", "error");
-      if (!file.type.startsWith("image/")) return setStatus("The academy logo must be an image file.", "error");
       button.disabled = true;
       try {
-        const logoUrl = await uploadFile(file, `academy/logo/${storageFileName(file)}`);
-        await saveContent({ logoUrl, logoContentType: file.type || "image/png" });
-        $("#academyLogoFile").value = "";
+        const logoUrl = $("#academyLogoUrl").value.trim() || "./logo.png";
+        await saveContent({ logoUrl });
         setStatus("Academy logo updated on the main website.", "success");
       } catch (error) {
         setStatus(`Could not update the academy logo: ${error.message}`, "error");
@@ -813,7 +790,7 @@
     $("#resetLogoButton").addEventListener("click", async () => {
       try {
         await saveContent({ logoUrl: "./logo.png", logoContentType: "image/png" });
-        $("#academyLogoFile").value = "";
+        $("#academyLogoUrl").value = "";
         setStatus("Default academy logo restored on the main website.", "success");
       } catch (error) {
         setStatus(`Could not restore the default logo: ${error.message}`, "error");
@@ -825,19 +802,13 @@
       const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true;
       try {
-        let apkUrl = $("#apkUrl").value.trim();
-        const file = $("#apkFile").files[0];
-        if (file) {
-          if (!file.name.toLowerCase().endsWith(".apk")) throw new Error("Choose a file with the .apk extension.");
-          apkUrl = await uploadFile(file, `academy/app/${storageFileName(file)}`);
-        }
+        const apkUrl = $("#apkUrl").value.trim();
         await saveContent({
           apkUrl,
           appVersion: normalizeAcademySpelling($("#appVersion").value.trim()),
           releaseNotes: normalizeAcademySpelling($("#releaseNotes").value.trim())
         });
         $("#apkUrl").value = apkUrl;
-        $("#apkFile").value = "";
         setStatus("App download details updated on the main website.", "success");
       } catch (error) {
         setStatus(`Could not update app details: ${error.message}`, "error");

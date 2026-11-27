@@ -159,6 +159,13 @@
     .step-number { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; border-radius: 10px; background: var(--teal); color: white; font-weight: 800; font-size: .82rem; }
     .step strong { font-size: .82rem; }
     .step p { margin: 4px 0 0; color: var(--muted); font-size: .75rem; }
+    .contact-section { background: #fff; }
+    .contact-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 32px; padding: clamp(26px, 5vw, 48px); border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(135deg, #f3faf7, #fff); box-shadow: var(--shadow); }
+    .contact-panel h2 { margin: 9px 0 12px; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.055em; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    .contact-details { display: grid; gap: 12px; min-width: min(100%, 260px); }
+    .contact-details .btn { width: 100%; }
+    .contact-location { margin-top: 5px; color: var(--muted); font-size: .85rem; text-align: center; }
     .footer { padding: 35px 0; color: rgba(255,255,255,.66); background: #071f27; font-size: .82rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
     .footer strong { color: white; }
@@ -208,6 +215,11 @@
     @media (max-width: 900px) {
       .nav-links { gap: 14px; }
       .nav-links a { font-size: .77rem; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 14px 20px 20px; flex-direction: column; align-items: stretch; gap: 0; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 22px rgba(9,43,53,.08); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 0; font-size: .9rem; }
+      .nav-links .btn { margin-top: 8px; }
       .hero-inner { grid-template-columns: 1fr .8fr; }
       .class-grid, .notice-grid { grid-template-columns: repeat(2, 1fr); }
       .about-grid { gap: 35px; }
@@ -235,6 +247,8 @@
       .ceo-photo, .ceo-placeholder { height: clamp(320px, 82vw, 400px); }
       .app-panel { grid-template-columns: 1fr; gap: 35px; }
       .phone-card { max-width: 270px; }
+      .contact-panel { grid-template-columns: 1fr; }
+      .contact-details { min-width: 0; }
       .steps { grid-template-columns: 1fr; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
       .admin-shell { padding: 18px; }
@@ -268,6 +282,7 @@
         <a href="#notifications">Notifications</a>
         <a href="#about">CEO &amp; About</a>
         <a href="#app">Download App</a>
+        <a href="#contact">Contact</a>
         <a class="admin-link" href="./admin.html" id="adminNav">Admin</a>
         <a class="btn btn-dark" href="#app">Get the app <span aria-hidden="true">↓</span></a>
       </nav>
@@ -391,6 +406,23 @@
       </div>
     </section>
 
+    <section class="section contact-section" id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">We’re here to help</div>
+            <h2>Contact US Academy</h2>
+            <p>Get in touch with Umar Science Academy, Mari Khurd. CEO: Muhammad Umar.</p>
+          </div>
+          <div class="contact-details">
+            <a class="btn btn-dark" href="tel:+923126756349">Call Now <span aria-hidden="true">·</span> 0312 6756349</a>
+            <a class="btn" href="https://wa.me/923126756349" target="_blank" rel="noopener noreferrer">WhatsApp Chat <span aria-hidden="true">·</span> 0312 6756349</a>
+            <div class="contact-location">Umar Science Academy, Mari Khurd</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="admin-section" id="admin">
       <div class="wrap admin-shell">
         <div class="admin-heading">
@@ -460,12 +492,12 @@
           </div>
           <div class="admin-pane" id="logoPane">
             <h3>Academy logo</h3>
-            <p style="color:var(--muted);font-size:.85rem;margin:-7px 0 18px">Upload a square or circular image. It updates the navigation bar, hero card, footer, and browser tab icon for all visitors.</p>
+            <p style="color:var(--muted);font-size:.85rem;margin:-7px 0 18px">Set a direct image URL. It updates the navigation bar, hero card, footer, and browser tab icon for all visitors.</p>
             <form id="logoForm">
               <div class="form-grid">
-                <div class="field full"><label for="academyLogoFile">Upload a new academy logo</label><input id="academyLogoFile" type="file" accept="image/*" required></div>
+                <div class="field full"><label for="academyLogoUrl">Academy logo image URL</label><input id="academyLogoUrl" type="url" placeholder="https://..."></div>
               </div>
-              <div class="form-actions"><button class="btn btn-dark" type="submit">Upload &amp; publish logo</button><button class="btn btn-light" id="resetLogoButton" type="button">Use default logo</button></div>
+              <div class="form-actions"><button class="btn btn-dark" type="submit">Save logo URL</button><button class="btn btn-light" id="resetLogoButton" type="button">Use default logo</button></div>
             </form>
           </div>
           <div class="admin-pane" id="appPane">
@@ -473,7 +505,6 @@
             <form id="appForm">
               <div class="form-grid">
                 <div class="field full"><label for="apkUrl">APK download URL (direct link)</label><input id="apkUrl" type="url" placeholder="https://..."></div>
-                <div class="field full"><label for="apkFile">Or upload an APK to Firebase Storage</label><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"></div>
                 <div class="field"><label for="appVersion">Version</label><input id="appVersion" placeholder="e.g. 1.2.0"></div>
                 <div class="field"><label for="releaseNotes">Release notes</label><textarea id="releaseNotes" placeholder="What changed in this version?"></textarea></div>
               </div>
@@ -494,6 +525,7 @@
         </span>
         <div><strong>UMAR SCIENCE ACADEMY</strong><br>Mari Khurd · Empowering Minds Through Science</div>
       </div>
+      <div><a href="#contact">Contact</a><br>Contact Number: <a href="tel:+923126756349">0312 6756349</a><br>WhatsApp Number: <a href="https://wa.me/923126756349" target="_blank" rel="noopener noreferrer">0312 6756349</a></div>
       <div>© <span id="year"></span> Umar Science Academy. All rights reserved.</div>
       <a href="#home">Back to top ↑</a>
     </div>
@@ -504,7 +536,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyChXF_-h_6BmuGz_4cLtkY44Qw_n0RRJzw",
@@ -539,7 +570,7 @@
       releaseNotes: ""
     };
 
-    const state = { classes: fallbackClasses, notices: fallbackNotices, adminClasses: [], adminNotices: [], content: { ...defaultContent }, db: null, storage: null, auth: null, user: null };
+    const state = { classes: fallbackClasses, notices: fallbackNotices, adminClasses: [], adminNotices: [], content: { ...defaultContent }, db: null, auth: null, user: null };
     const $ = selector => document.querySelector(selector);
     const normalizeAcademySpelling = value => String(value ?? "").replace(/\b\u0055mer\b/gi, "Umar");
     const escapeHTML = value => normalizeAcademySpelling(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -686,7 +717,7 @@
     function setupFirebase() {
       if (!firebaseConfigured) {
         setConnection("Add Firebase config to enable live sync");
-        setStatus("Firebase is not configured. Set up Authentication, Firestore, and Storage for this project.");
+        setStatus("Firebase is not configured. Set up Authentication and Firestore for this project.");
         renderAll();
         return;
       }
@@ -694,7 +725,6 @@
         const app = initializeApp(firebaseConfig);
         state.auth = getAuth(app);
         state.db = getFirestore(app);
-        state.storage = getStorage(app);
         onAuthStateChanged(state.auth, showAuth, error => setStatus(`Authentication error: ${error.message}`, "error"));
         onSnapshot(query(collection(state.db, "classes"), orderBy("name")), snapshot => {
           state.adminClasses = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
@@ -711,7 +741,7 @@
           state.content = snapshot.exists() ? { ...defaultContent, ...snapshot.data() } : { ...defaultContent };
           renderContent();
           if (snapshot.exists()) {
-            $("#academyLogoFile").value = "";
+            $("#academyLogoUrl").value = state.content.logoUrl === "./logo.png" ? "" : (state.content.logoUrl || "");
             const savedCeoPhoto = state.content.ceoPhotoUrl || "";
             $("#ceoPhotoUrl").value = savedCeoPhoto.startsWith("data:image/") ? "" : savedCeoPhoto;
             $("#ceoName").value = normalizeAcademySpelling(state.content.ceoName || defaultContent.ceoName);
@@ -845,32 +875,18 @@
       }
     });
 
-    async function uploadFile(file, path) {
-      requireReady();
-      const objectRef = ref(state.storage, path);
-      const contentType = path.startsWith("academy/app/") ? "application/vnd.android.package-archive" : (file.type || "application/octet-stream");
-      await uploadBytes(objectRef, file, { contentType });
-      return getDownloadURL(objectRef);
-    }
     $("#logoForm").addEventListener("submit", async event => {
       event.preventDefault();
-      const button = event.currentTarget.querySelector('button[type="submit"]');
-      const file = $("#academyLogoFile").files[0];
-      if (!file) return setStatus("Choose an image file to upload.", "error");
-      if (!file.type.startsWith("image/")) return setStatus("The academy logo must be an image file.", "error");
-      button.disabled = true;
       try {
-        const logoUrl = await uploadFile(file, `academy/logo/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
-        await saveContent({ logoUrl, logoContentType: file.type || "image/png" });
-        $("#academyLogoFile").value = "";
+        const logoUrl = $("#academyLogoUrl").value.trim() || "./logo.png";
+        await saveContent({ logoUrl });
         setStatus("Academy logo updated across the website and favicon.", "success");
       } catch (error) { setStatus(`Could not update academy logo: ${error.message}`, "error"); }
-      finally { button.disabled = false; }
     });
     $("#resetLogoButton").addEventListener("click", async () => {
       try {
         await saveContent({ logoUrl: "./logo.png", logoContentType: "image/png" });
-        $("#academyLogoFile").value = "";
+        $("#academyLogoUrl").value = "";
         setStatus("Default academy logo restored.", "success");
       } catch (error) { setStatus(`Could not restore the default logo: ${error.message}`, "error"); }
     });
@@ -898,14 +914,9 @@
       const button = event.currentTarget.querySelector('button[type="submit"]');
       button.disabled = true;
       try {
-        let apkUrl = $("#apkUrl").value.trim();
-        const file = $("#apkFile").files[0];
-        if (file) {
-          if (!file.name.toLowerCase().endsWith(".apk")) throw new Error("Choose a file with the .apk extension.");
-          apkUrl = await uploadFile(file, `academy/app/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`);
-        }
+        const apkUrl = $("#apkUrl").value.trim();
         await saveContent({ apkUrl, appVersion: $("#appVersion").value.trim(), releaseNotes: normalizeAcademySpelling($("#releaseNotes").value.trim()) });
-        $("#apkUrl").value = apkUrl; $("#apkFile").value = "";
+        $("#apkUrl").value = apkUrl;
         setStatus("App download details updated and published live.", "success");
       } catch (error) { setStatus(`Could not update app details: ${error.message}`, "error"); }
       finally { button.disabled = false; }
